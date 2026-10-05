@@ -1,0 +1,11 @@
+Titre : Le droit d'opposition : refuser l’utilisation de vos données
+Source : CNIL
+URL : https://www.cnil.fr/fr/comprendre-mes-droits/le-droit-dopposition-refuser-lutilisation-de-vos-donnees
+Date de consultation : 05/10/2026
+
+Résumé :
+Le droit d’opposition permet à une personne de demander qu’un organisme cesse d’utiliser certaines de ses données personnelles pour un objectif précis. Hors prospection commerciale, la personne doit généralement invoquer des raisons liées à sa situation particulière. Pour la prospection commerciale, elle peut s’opposer sans avoir à justifier sa demande.
+
+La demande peut être faite par formulaire en ligne, e-mail, compte utilisateur ou courrier. Il est conseillé de conserver une preuve de la démarche. L’organisme doit répondre dans un délai d’un mois. Il peut refuser dans certains cas, notamment s’il existe des motifs légitimes et impérieux de poursuivre le traitement, une obligation légale ou un besoin lié à la défense de droits en justice.
+
+Référence RGPD : article 21.

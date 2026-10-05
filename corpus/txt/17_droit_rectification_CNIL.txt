@@ -1,0 +1,13 @@
+Titre : Le droit de rectification : corriger vos informations
+Source : CNIL
+URL : https://www.cnil.fr/fr/comprendre-mes-droits/le-droit-de-rectification-corriger-vos-informations
+Date de consultation : 05/10/2026
+
+Résumé :
+Le droit de rectification permet à une personne de faire corriger des données personnelles inexactes ou de compléter des informations incomplètes. Il évite qu’un organisme continue à utiliser ou à diffuser des informations erronées, par exemple une mauvaise adresse ou une date de naissance incorrecte.
+
+La demande est gratuite et peut être faite par voie électronique ou par courrier. Lorsque des données rectifiées ont déjà été transmises à d’autres destinataires, l’organisme doit en principe les informer des corrections apportées, sauf si cela exige des efforts disproportionnés.
+
+L’organisme doit répondre dans les meilleurs délais et au plus tard sous un mois. En cas de difficulté, la personne peut demander une limitation temporaire du traitement et, en l’absence de réponse satisfaisante, saisir la CNIL.
+
+Référence RGPD : article 16.

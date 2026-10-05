@@ -1,0 +1,13 @@
+Titre : Le droit à l’effacement : supprimer vos données en ligne
+Source : CNIL
+URL : https://www.cnil.fr/fr/comprendre-mes-droits/le-droit-leffacement-supprimer-vos-donnees-en-ligne
+Date de consultation : 05/10/2026
+
+Résumé :
+Le droit à l’effacement permet de demander la suppression de données personnelles dans plusieurs situations : données devenues inutiles, retrait du consentement, opposition au traitement, traitement illicite, obligation légale d’effacer ou données collectées auprès d’un mineur dans certains services en ligne.
+
+La demande doit préciser quelles données doivent être supprimées et peut être adressée par voie électronique ou par courrier. L’organisme doit répondre dans les meilleurs délais et, en principe, au plus tard sous un mois. Ce délai peut être prolongé lorsque la demande est complexe.
+
+Ce droit connaît des exceptions, notamment lorsque la conservation est nécessaire pour respecter une obligation légale, protéger la liberté d’expression, répondre à un intérêt public en matière de santé, mener certaines recherches ou défendre des droits en justice.
+
+Référence RGPD : article 17.

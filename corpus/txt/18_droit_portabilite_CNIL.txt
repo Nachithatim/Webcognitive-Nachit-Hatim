@@ -1,0 +1,13 @@
+Titre : Le droit à la portabilité : obtenir et réutiliser une copie de vos données
+Source : CNIL
+URL : https://www.cnil.fr/fr/comprendre-mes-droits/le-droit-la-portabilite-obtenir-et-reutiliser-une-copie-de-vos-donnees
+Date de consultation : 05/10/2026
+
+Résumé :
+Le droit à la portabilité permet de récupérer certaines données personnelles dans un format structuré, couramment utilisé et lisible par une machine afin de les conserver ou de les transmettre à un autre service. Il concerne surtout les données fournies par la personne ou générées par son activité lorsque le traitement repose sur son consentement ou sur un contrat.
+
+Des formats ouverts comme CSV, JSON ou vCard sont adaptés à cette logique. En revanche, les données déduites ou calculées par l’organisme ne sont généralement pas concernées.
+
+La personne peut demander, lorsque cela est techniquement possible, un transfert direct vers un autre organisme. Le droit à la portabilité s’applique aux traitements automatisés et ne doit pas porter atteinte aux droits et libertés de tiers.
+
+Référence RGPD : article 20.

@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<!-- saved from url=(0067)https://cnil.fr/fr/guide-rgpd-du-developpeur?utm_source=chatgpt.com -->
+<html lang="fr" dir="ltr" prefix="content: http://purl.org/rss/1.0/modules/content/  dc: http://purl.org/dc/terms/  foaf: http://xmlns.com/foaf/0.1/  og: http://ogp.me/ns#  rdfs: http://www.w3.org/2000/01/rdf-schema#  schema: http://schema.org/  sioc: http://rdfs.org/sioc/ns#  sioct: http://rdfs.org/sioc/types#  skos: http://www.w3.org/2004/02/skos/core#  xsd: http://www.w3.org/2001/XMLSchema# " class=" js" data-once="print-btn-processed rs-icon-processed rs-icon-processed-email"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+<script type="text/javascript" defer="" async="" src="./Guide RGPD du développeur _ CNIL_files/matomo.js.téléchargement"></script><script>var _paq = _paq || [];(function(){var u=(("https:" == document.location.protocol) ? "https://piwik.cnil.fr/" : "http://piwik.cnil.fr/");_paq.push(["setSiteId", "1"]);_paq.push(["setTrackerUrl", u+"matomo.php"]);_paq.push(["setDoNotTrack", 1]);if (!window.matomo_search_results_active) {_paq.push(["trackPageView"]);}_paq.push(["setIgnoreClasses", ["no-tracking","colorbox"]]);_paq.push(["enableLinkTracking"]);var d=document,g=d.createElement("script"),s=d.getElementsByTagName("script")[0];g.type="text/javascript";g.defer=true;g.async=true;g.src=u+"matomo.js";s.parentNode.insertBefore(g,s);})();</script>
+<meta name="description" content="Le guide RGPD du développeur offre une première approche des grands principes du RGPD et des différents points d’attention à prendre en compte dans le déploiement d’applications respectueuses de la vie privée des utilisateurs. Si vous avez un compte GitHub, vous pouvez participer au guide RGPD du développeur. Votre contribution sera examinée par la CNIL avant sa publication.">
+<link rel="canonical" href="https://cnil.fr/fr/guide-rgpd-du-developpeur">
+<meta property="og:title" content="Guide RGPD du développeur">
+<meta property="og:description" content="Le guide RGPD du développeur offre une première approche des grands principes du RGPD et des différents points d’attention à prendre en compte dans le déploiement d’applications respectueuses de la vie privée des utilisateurs. Si vous avez un compte GitHub, vous pouvez participer au guide RGPD du développeur. Votre contribution sera examinée par la CNIL avant sa publication.">
+<meta name="MobileOptimized" content="width">
+<meta name="HandheldFriendly" content="true">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="https://cnil.fr/themes/custom/bootstrap_cnil/favicon.ico" type="image/vnd.microsoft.icon">
+<link rel="alternate" hreflang="fr" href="https://cnil.fr/fr/guide-rgpd-du-developpeur">
+
+    <title>Guide RGPD du développeur | CNIL</title>
+    <link rel="stylesheet" media="all" href="./Guide RGPD du développeur _ CNIL_files/align.module.css">
+<link rel="stylesheet" media="all" href="./Guide RGPD du développeur _ CNIL_files/fieldgroup.module.css">
+<link rel="stylesheet" media="all" href="./Guide RGPD du développeur _ CNIL_files/container-inline.module.css">
+<link rel="stylesheet" media="all" href="./Guide RGPD du développeur _ CNIL_files/clearfix.module.css">
+<link rel="stylesheet" media="all" href="./Guide RGPD du développeur _ CNIL_files/details.module.css">
+<link rel="stylesheet" media="all" href="./Guide RGPD du développeur _ CNIL_files/hidden.module.css">
+<link rel="stylesheet" media="all" href="./Guide RGPD du développeur _ CNIL_files/item-list.module.css">
+<link rel="stylesheet" media="all" href="./Guide RGPD du développeur _ CNIL_files/js.module.css">
+<link rel="stylesheet" media="all" href="./Guide RGPD du développeur _ CNIL_files/nowrap.module.css">
+<link rel="stylesheet" media="all" href="./Guide RGPD du développeur _ CNIL_files/position-container.module.css">
+<link rel="stylesheet" media="all" href="./Guide RGPD du développeur _ CNIL_files/reset-appearance.module.css">
+<link rel="stylesheet" media="all" href="./Guide RGPD du développeur _ CNIL_files/resize.module.css">
+<link rel="stylesheet" media="all" href="./Guide RGPD du développeur _ CNIL_files/system-status-counter.css">
+<link rel="stylesheet" media="all" href="./Guide RGPD du développeur _ CNIL_files/system-status-report-counters.css">
+<link rel="stylesheet" media="all" href="./Guide RGPD du développeur _ CNIL_files/system-status-report-general-info.css">
+<link rel="stylesheet" media="all" href="./Guide RGPD du développeur _ CNIL_files/tablesort.module.css">
+<link rel="stylesheet" media="all" href="./Guide RGPD du développeur _ CNIL_files/views.module.css">
+<link rel="stylesheet" media="all" href="./Guide RGPD du développeur _ CNIL_files/typography.css">
+<link rel="stylesheet" media="all" href="./Guide RGPD du développeur _ CNIL_files/paragraphs.unpublished.css">
+<link rel="stylesheet" media="all" href="./Guide RGPD du développeur _ CNIL_files/tarteaucitron.css">
+<link rel="stylesheet" media="all" href="./Guide RGPD du développeur _ CNIL_files/webform_bootstrap.css">
+<link rel="stylesheet" media="all" href="./Guide RGPD du développeur _ CNIL_files/overrides.css">
+<link rel="stylesheet" media="all" href="./Guide RGPD du développeur _ CNIL_files/search.css">
+<link rel="stylesheet" media="all" href="./Guide RGPD du développeur _ CNIL_files/navigation.css">
+<link rel="stylesheet" media="all" href="./Guide RGPD du développeur _ CNIL_files/webform.css">
+<link rel="stylesheet" media="all" href="./Guide RGPD du développeur _ CNIL_files/page_liste.css">
+<link rel="stylesheet" media="all" href="./Guide RGPD du développeur _ CNIL_files/views.css">
+<link rel="stylesheet" media="all" href="./Guide RGPD du développeur _ CNIL_files/timeline.css">
+<link rel="stylesheet" media="all" href="./Guide RGPD du développeur _ CNIL_files/auteur.css">
+<link rel="stylesheet" media="all" href="./Guide RGPD du développeur _ CNIL_files/node_only_body.css">
+<link rel="stylesheet" media="all" href="./Guide RGPD du développeur _ CNIL_files/content.css">
+<link rel="stylesheet" media="all" href="./Guide RGPD du développeur _ CNIL_files/jquery.mCustomScrollbar.min.css">
+<link rel="stylesheet" media="all" href="./Guide RGPD du développeur _ CNIL_files/style.css">
+<link rel="stylesheet" media="all" href="./Guide RGPD du développeur _ CNIL_files/mode-view-grid.css">
+<link rel="stylesheet" media="print" href="./Guide RGPD du développeur _ CNIL_files/print.css">
+<link rel="stylesheet" media="print" href="./Guide RGPD du développeur _ CNIL_files/print(1).css">
+
+    
+</head>
+<body data-page-type="" class="path-node page-node-type-page-hub has-glyphicons part">
+
+  <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas="">
+    <a href="https://cnil.fr/fr/guide-rgpd-du-developpeur?utm_source=chatgpt.com#main-content" class="visually-hidden focusable skip-link">
+    Aller au contenu principal
+</a>
+<header class="page--header notsticky" role="banner">
+  
+  
+  <div class="mobile-navbar">
+    <button type="button" class="navbar-toggle js-navbar-toggle" data-toggle="collapse" data-target="#navbar-main" aria-expanded="false">
+      <span class="icon-bar"></span>
+      <span class="icon-bar"></span>
+      <span class="icon-bar"></span>
+      <p class="sr-only">Menu de navigation</p>
+    </button>
+    <a href="https://cnil.fr/fr">
+      <picture>
+        <source srcset="/themes/custom/bootstrap_cnil/logo.png" media="(min-width: 601px)">
+        <source srcset="/themes/custom/bootstrap_cnil/logo-cnil-mini.png" media="(max-width: 600px)">
+        <img src="./Guide RGPD du développeur _ CNIL_files/logo.png" alt="Accueil - CNIL - Protéger
+          les données personnelles, Accompagner l'innovation, Préserver les libertés
+          individuelles">
+      </picture>
+    </a>
+    <div class="search">
+      <button class="search-btn js-search-btn" aria-expanded="false">
+        <p class="sr-only">Rechercher</p>
+      </button>
+    </div>
+  </div>
+  <div class="custom-collapse navbar-collapse js-navbar-collapse">
+    <div class="region region-header">
+      <div class="inner">
+        <div class="sticky-large-screen-only">
+            <div class="user-space-switcher"><a href="https://cnil.fr/fr/particulier" class="particulier active" data-value="Part">Particuliers</a><a href="https://cnil.fr/fr/professionnel" class="professionnel" data-value="Pro">Professionnels</a><a href="https://cnil.fr/fr/espace-presse" class="presse" data-value="presse">Presse</a></div>
+
+
+            <div class="nav--top-nav"><a href="https://cnil.fr/fr" class="fr is-active" hreflang="fr">Fr</a><a href="https://cnil.fr/en" class="en" hreflang="en">En</a><a href="https://cnil.fr/fr/gestion-des-cookies" class="cookies">Gestionnaire de cookies</a></div>
+
+
+        </div>
+                  
+      <div class="site-logo">
+      <a href="https://cnil.fr/fr/particulier" rel="home">
+        <img src="./Guide RGPD du développeur _ CNIL_files/logo.png" alt="Accueil - CNIL - Protéger
+          les données personnelles, Accompagner l'innovation, Préserver les libertés
+          individuelles">
+      </a>
+    </div>
+    
+          <div class="user-space-switcher"><a href="https://cnil.fr/fr/particulier" class="particulier active" data-value="Part">Particuliers</a><a href="https://cnil.fr/fr/professionnel" class="professionnel" data-value="Pro">Professionnels</a><a href="https://cnil.fr/fr/espace-presse" class="presse" data-value="presse">Presse</a></div>
+
+
+        
+        
+        
+  
+
+      <nav role="navigation" aria-label="Navigation principal">
+<ul data-region="header" block="header_menu_part_fr" class="js-dropdown-wrapper nav menu--menu-menu-header">
+                        <li class="menu-item menu-item-0">
+                          <button type="button" id="menu-toggler-555720295" rel="555720295" aria-expanded="false" aria-controls="menu-level-555720295" class="menu-link menu-link-0 js-dropdown-toggle">Mon quotidien</button>
+                                  <ul class="menu-level-1" id="menu-level-555720295" aria-describedby="menu-toggler-555720295">
+                          <li class="menu-item menu-item-1">
+                                    <a href="https://cnil.fr/fr/mon-quotidien/ma-securite-numerique" class="menu-link menu-link-1" data-drupal-link-system-path="node/163997">Ma sécurité numérique</a>
+                      </li>
+                      <li class="menu-item menu-item-1">
+                                    <a href="https://cnil.fr/fr/mon-quotidien/sites-web-et-reseaux-sociaux" class="menu-link menu-link-1" data-drupal-link-system-path="node/1026">Sites web et réseaux sociaux</a>
+                      </li>
+                      <li class="menu-item menu-item-1">
+                                    <a href="https://cnil.fr/fr/utiliser-votre-smartphone-et-vos-applications" class="menu-link menu-link-1">Téléphones et applications</a>
+                      </li>
+                      <li class="menu-item menu-item-1">
+                                    <a href="https://cnil.fr/fr/technologies/objets-connectes" class="menu-link menu-link-1" data-drupal-link-system-path="node/1128">Objets connectés</a>
+                      </li>
+                      <li class="menu-item menu-item-1">
+                                    <a href="https://cnil.fr/fr/thematiques/enfants-et-ados" class="menu-link menu-link-1" data-drupal-link-system-path="node/858">Enfants et ados</a>
+                      </li>
+                      <li class="menu-item menu-item-1">
+                                    <a href="https://cnil.fr/fr/sante-particulier" class="menu-link menu-link-1" data-drupal-link-system-path="node/164015">Santé</a>
+                      </li>
+                      <li class="menu-item menu-item-1">
+                                    <a href="https://cnil.fr/fr/mon-quotidien/social" class="menu-link menu-link-1" data-drupal-link-system-path="node/166257">Social</a>
+                      </li>
+                      <li class="menu-item menu-item-1">
+                                    <a href="https://cnil.fr/fr/logement-particulier" class="menu-link menu-link-1" data-drupal-link-system-path="node/164012">Logement</a>
+                      </li>
+                      <li class="menu-item menu-item-1">
+                                    <a href="https://cnil.fr/fr/travail-particuliers" class="menu-link menu-link-1" data-drupal-link-system-path="node/164033">Travail</a>
+                      </li>
+                      <li class="menu-item menu-item-1">
+                                    <a href="https://cnil.fr/fr/particulier-intelligence-artificielle-ia" class="menu-link menu-link-1" data-drupal-link-system-path="node/165258">Intelligence artificielle (IA)</a>
+                      </li>
+                      <li class="menu-item menu-item-1">
+                                    <a href="https://cnil.fr/fr/achats-et-publicite" class="menu-link menu-link-1" data-drupal-link-system-path="node/164009">Achats et publicité</a>
+                      </li>
+                      <li class="menu-item menu-item-1">
+                                    <a href="https://cnil.fr/fr/mon-quotidien/banque-et-credit" class="menu-link menu-link-1" data-drupal-link-system-path="node/164042">Banque/Assurance</a>
+                      </li>
+                      <li class="menu-item menu-item-1">
+                                    <a href="https://cnil.fr/fr/mon-quotidien/citoyennete" class="menu-link menu-link-1" data-drupal-link-system-path="node/164039">Citoyenneté</a>
+                      </li>
+                      <li class="menu-item menu-item-1">
+                                    <a href="https://cnil.fr/fr/sport-amateur-hors-contrat/questions-reponses" class="menu-link menu-link-1" data-drupal-link-system-path="node/9101">Sport</a>
+                      </li>
+                      <li class="menu-item menu-item-1">
+                                    <a href="https://cnil.fr/fr/transports-et-mobilite-particulier" class="menu-link menu-link-1" data-drupal-link-system-path="node/166046">Transports et mobilité</a>
+                      </li>
+                      <li class="menu-item menu-item-1">
+                                    <a href="https://cnil.fr/fr/mon-quotidien/associations" class="menu-link menu-link-1" data-drupal-link-system-path="node/164606">Vie associative</a>
+                      </li>
+              <li class="action">
+        <button type="button" class="js-dropdown-close dropdown-close">Fermer</button>
+      </li>
+          </ul>
+    
+              </li>
+                      <li class="menu-item menu-item-0">
+                          <button type="button" id="menu-toggler-1371682106" rel="1371682106" aria-expanded="false" aria-controls="menu-level-1371682106" class="menu-link menu-link-0 js-dropdown-toggle">Exercer mes droits</button>
+                                  <ul class="menu-level-1" id="menu-level-1371682106" aria-describedby="menu-toggler-1371682106">
+                          <li class="menu-item menu-item-1">
+                                    <a href="https://cnil.fr/fr/mes-demarches/les-droits-pour-maitriser-vos-donnees-personnelles" class="menu-link menu-link-1" data-drupal-link-system-path="node/1191">Quels sont mes droits ?</a>
+                                  <ul class="menu-level-2">
+                          <li class="menu-item menu-item-2">
+                                    <a href="https://cnil.fr/fr/comprendre-mes-droits/le-droit-detre-informe-sur-lutilisation-de-vos-donnees" class="menu-link menu-link-2" data-drupal-link-system-path="node/1348">Être informé</a>
+                      </li>
+                      <li class="menu-item menu-item-2">
+                                    <a href="https://cnil.fr/fr/comprendre-mes-droits/le-droit-dopposition-refuser-lutilisation-de-vos-donnees" class="menu-link menu-link-2" data-drupal-link-system-path="node/522">M'opposer</a>
+                      </li>
+                      <li class="menu-item menu-item-2">
+                                    <a href="https://cnil.fr/fr/comprendre-mes-droits/le-droit-dacces-connaitre-les-donnees-quun-organisme-detient-sur-vous" class="menu-link menu-link-2" data-drupal-link-system-path="node/519">Accéder à mes données</a>
+                      </li>
+                      <li class="menu-item menu-item-2">
+                                    <a href="https://cnil.fr/fr/comprendre-mes-droits/le-droit-de-rectification-corriger-vos-informations" class="menu-link menu-link-2" data-drupal-link-system-path="node/520">Rectifier mes données</a>
+                      </li>
+                      <li class="menu-item menu-item-2">
+                                    <a href="https://cnil.fr/fr/comprendre-mes-droits/le-droit-leffacement-supprimer-vos-donnees-en-ligne" class="menu-link menu-link-2" data-drupal-link-system-path="node/1347">Effacer mes données</a>
+                      </li>
+                      <li class="menu-item menu-item-2">
+                                    <a href="https://cnil.fr/fr/comprendre-mes-droits/droit-au-dereferencement" class="menu-link menu-link-2" data-drupal-link-system-path="node/1143">Être déréférencé</a>
+                      </li>
+                      <li class="menu-item menu-item-2">
+                                    <a href="https://cnil.fr/fr/comprendre-mes-droits/le-droit-la-portabilite-obtenir-et-reutiliser-une-copie-de-vos-donnees" class="menu-link menu-link-2" data-drupal-link-system-path="node/1343">Emporter mes données avec moi</a>
+                      </li>
+                      <li class="menu-item menu-item-2">
+                                    <a href="https://cnil.fr/fr/vos-droits-lintervention-humaine-face-votre-profilage-ou-une-decision-automatisee" class="menu-link menu-link-2" data-drupal-link-system-path="node/1345">Faire vérifier une décision automatisée</a>
+                      </li>
+                      <li class="menu-item menu-item-2">
+                                    <a href="https://cnil.fr/fr/comprendre-mes-droits/le-droit-la-limitation-du-traitement-geler-lutilisation-de-vos-donnees" class="menu-link menu-link-2" data-drupal-link-system-path="node/1344">Limiter l'utilisation de mes données</a>
+                      </li>
+                      <li class="menu-item menu-item-2">
+                                    <a href="https://cnil.fr/fr/enjeux-numeriques/les-droits-numeriques-des-mineurs" class="menu-link menu-link-2" data-drupal-link-system-path="node/911">Les droits des mineurs</a>
+                      </li>
+                      <li class="menu-item menu-item-2">
+                                    <a href="https://cnil.fr/fr/modeles/courrier" class="menu-link menu-link-2" data-drupal-link-system-path="modeles/courrier">Nos modèles de courrier</a>
+                      </li>
+              </ul>
+    
+              </li>
+                      <li class="menu-item menu-item-1">
+                                    <a href="https://cnil.fr/fr/agir/saisir-la-cnil" class="menu-link menu-link-1" data-drupal-link-system-path="node/855">Saisir la CNIL</a>
+                                  <ul class="menu-level-2">
+                          <li class="menu-item menu-item-2">
+                                    <a href="https://cnil.fr/fr/adresser-une-plainte" class="menu-link menu-link-2" data-drupal-link-system-path="node/404">Adresser une plainte</a>
+                      </li>
+                      <li class="menu-item menu-item-2">
+                                    <a href="https://cnil.fr/fr/saisir-la-cnil/ficoba-fichier-national-des-comptes-bancaires-et-assimiles" class="menu-link menu-link-2" data-drupal-link-system-path="node/83655">Accéder au FICOBA</a>
+                      </li>
+                      <li class="menu-item menu-item-2">
+                                    <a href="https://cnil.fr/fr/demander-une-verification-sur-un-fichier-de-police-ou-de-renseignement" class="menu-link menu-link-2" data-drupal-link-system-path="node/9124">Accéder à un fichier de police, de gendarmerie ou de renseignement</a>
+                      </li>
+                      <li class="menu-item menu-item-2">
+                                    <a href="https://cnil.fr/fr/saisir-la-cnil/lanceurs-dalerte-adresser-une-alerte-la-cnil" class="menu-link menu-link-2" data-drupal-link-system-path="node/8812">Adresser une alerte à la CNIL</a>
+                      </li>
+                      <li class="menu-item menu-item-2">
+                                    <a href="https://cnil.fr/fr/saisir-la-cnil/nous-contacter" class="menu-link menu-link-2" data-drupal-link-system-path="node/745">Poser une question à la CNIL</a>
+                      </li>
+              </ul>
+    
+              </li>
+                      <li class="menu-item menu-item-1">
+                                      
+            <div class="field-menu-push-visuel"><div>
+  
+  
+            <div class="field-media-image">  
+<img loading="lazy" src="./Guide RGPD du développeur _ CNIL_files/faq_rouge.png" width="200" height="130" alt="FAQ" typeof="foaf:Image" class="img-responsive">
+
+
+</div>
+      
+</div>
+</div>
+      
+                    <a href="https://cnil.fr/fr/cnil-direct?visiteur=part" class="menu-link menu-link-1" data-drupal-link-query="{&quot;visiteur&quot;:&quot;part&quot;}" data-drupal-link-system-path="cnil-direct">Questions/réponses</a>
+                      </li>
+              <li class="action">
+        <button type="button" class="js-dropdown-close dropdown-close">Fermer</button>
+      </li>
+          </ul>
+    
+              </li>
+                      <li class="menu-item menu-item-0">
+                          <button type="button" id="menu-toggler-885504098" rel="885504098" aria-expanded="false" aria-controls="menu-level-885504098" class="menu-link menu-link-0 js-dropdown-toggle">À télécharger</button>
+                                  <ul class="menu-level-1" id="menu-level-885504098" aria-describedby="menu-toggler-885504098">
+                          <li class="menu-item menu-item-1">
+                                    <a href="https://cnil.fr/fr/mediatheque?field_scald_collection_tid=674" class="menu-link menu-link-1" data-drupal-link-query="{&quot;field_scald_collection_tid&quot;:&quot;674&quot;}" data-drupal-link-system-path="mediatheque">Ressources pédagogiques</a>
+                      </li>
+                      <li class="menu-item menu-item-1">
+                                    <a href="https://cnil.fr/fr/mediatheque?field_scald_collection_tid=210" class="menu-link menu-link-1" data-drupal-link-query="{&quot;field_scald_collection_tid&quot;:&quot;210&quot;}" data-drupal-link-system-path="mediatheque">Affiches</a>
+                      </li>
+                      <li class="menu-item menu-item-1">
+                                    <a href="https://cnil.fr/fr/mediatheque?field_scald_collection_tid=31" class="menu-link menu-link-1" data-drupal-link-query="{&quot;field_scald_collection_tid&quot;:&quot;31&quot;}" data-drupal-link-system-path="mediatheque">Rapports et chiffres clés</a>
+                      </li>
+                      <li class="menu-item menu-item-1">
+                                    <a href="https://cnil.fr/fr/mediatheque?field_scald_collection_tid=116" class="menu-link menu-link-1" data-drupal-link-query="{&quot;field_scald_collection_tid&quot;:&quot;116&quot;}" data-drupal-link-system-path="mediatheque">Cahiers Innovation &amp; Prospective</a>
+                      </li>
+                      <li class="menu-item menu-item-1">
+                                    <a href="https://cnil.fr/fr/mediatheque?field_scald_collection_tid=323" class="menu-link menu-link-1" data-drupal-link-query="{&quot;field_scald_collection_tid&quot;:&quot;323&quot;}" data-drupal-link-system-path="mediatheque">Livres blancs</a>
+                      </li>
+              <li class="action">
+        <button type="button" class="js-dropdown-close dropdown-close">Fermer</button>
+      </li>
+          </ul>
+    
+              </li>
+                      <li class="menu-item menu-item-0">
+                          <button type="button" id="menu-toggler-1250479925" rel="1250479925" aria-expanded="false" aria-controls="menu-level-1250479925" class="menu-link menu-link-0 js-dropdown-toggle">La CNIL</button>
+                                  <ul class="menu-level-1" id="menu-level-1250479925" aria-describedby="menu-toggler-1250479925">
+                          <li class="menu-item menu-item-1">
+                                    <a href="https://cnil.fr/fr/la-cnil/les-missions-de-la-cnil" class="menu-link menu-link-1" data-drupal-link-system-path="node/1190">Missions</a>
+                                  <ul class="menu-level-2">
+                          <li class="menu-item menu-item-2">
+                                    <a href="https://cnil.fr/fr/missions/mission-1-informer-proteger-les-droits" class="menu-link menu-link-2" data-drupal-link-system-path="node/1186">Informer et protéger</a>
+                      </li>
+                      <li class="menu-item menu-item-2">
+                                    <a href="https://cnil.fr/fr/missions/mission-2-accompagner-la-conformite-conseiller" class="menu-link menu-link-2" data-drupal-link-system-path="node/1187">Accompagner et conseiller</a>
+                      </li>
+                      <li class="menu-item menu-item-2">
+                                    <a href="https://cnil.fr/fr/mission-de-la-CNIL-anticiper-innovation" class="menu-link menu-link-2" data-drupal-link-system-path="node/1188">Anticiper et innover</a>
+                      </li>
+                      <li class="menu-item menu-item-2">
+                                    <a href="https://cnil.fr/fr/missions/mission-4-controler-et-sanctionner" class="menu-link menu-link-2" data-drupal-link-system-path="node/1189">Contrôler et sanctionner</a>
+                      </li>
+                      <li class="menu-item menu-item-2">
+                                    <a href="https://cnil.fr/fr/missions/air-avenirs-innovations-revolutions-la-mission-ethique-de-la-cnil" class="menu-link menu-link-2" data-drupal-link-system-path="node/1053">La mission éthique de la CNIL</a>
+                      </li>
+                      <li class="menu-item menu-item-2">
+                                    <a href="https://cnil.fr/fr/evenements" class="menu-link menu-link-2" data-drupal-link-system-path="evenements">Tous les évènements de la CNIL</a>
+                      </li>
+              </ul>
+    
+              </li>
+                      <li class="menu-item menu-item-1">
+                                    <a href="https://cnil.fr/fr/la-cnil/fonctionnement-de-la-cnil" class="menu-link menu-link-1" data-drupal-link-system-path="node/1101">Fonctionnement</a>
+                                  <ul class="menu-level-2">
+                          <li class="menu-item menu-item-2">
+                                    <a href="https://cnil.fr/fr/fonctionnement/statut-et-organisation-de-la-cnil" class="menu-link menu-link-2" data-drupal-link-system-path="node/589">Statut et organisation</a>
+                      </li>
+                      <li class="menu-item menu-item-2">
+                                    <a href="https://cnil.fr/fr/tag/ODJ" class="menu-link menu-link-2" data-drupal-link-system-path="taxonomy/term/76">Ordres du jour des séances</a>
+                      </li>
+                      <li class="menu-item menu-item-2">
+                                    <a href="https://cnil.fr/fr/actualites/agenda" class="menu-link menu-link-2" data-drupal-link-system-path="actualites/agenda">Agenda</a>
+                      </li>
+                      <li class="menu-item menu-item-2">
+                                    <a href="https://cnil.fr/fr/tag/avis" class="menu-link menu-link-2" data-drupal-link-system-path="taxonomy/term/79">Les avis de la CNIL</a>
+                      </li>
+                      <li class="menu-item menu-item-2">
+                                    <a href="https://cnil.fr/fr/la-cnil/interregulation-et-partenariats" class="menu-link menu-link-2" data-drupal-link-system-path="la-cnil/interregulation-et-partenariats">Interrégulation et partenariats</a>
+                      </li>
+              </ul>
+    
+              </li>
+                      <li class="menu-item menu-item-1">
+                                    <a href="https://cnil.fr/fr/la-cnil/en-europe-et-dans-le-monde" class="menu-link menu-link-1" data-drupal-link-system-path="node/1176">En Europe et dans le monde</a>
+                                  <ul class="menu-level-2">
+                          <li class="menu-item menu-item-2">
+                                    <a href="https://cnil.fr/fr/en-europe-et-dans-le-monde/la-cnil-en-europe" class="menu-link menu-link-2" data-drupal-link-system-path="node/168034">La CNIL en Europe</a>
+                      </li>
+                      <li class="menu-item menu-item-2">
+                                    <a href="https://cnil.fr/fr/la-cnil-dans-le-monde" class="menu-link menu-link-2" data-drupal-link-system-path="node/168037">La CNIL dans le monde</a>
+                      </li>
+                      <li class="menu-item menu-item-2">
+                                    <a href="https://www.cnil.fr/fr/la-protection-des-donnees-dans-le-monde" class="menu-link menu-link-2">La carte de la protection des données dans le monde</a>
+                      </li>
+                      <li class="menu-item menu-item-2">
+                                    <a href="https://cnil.fr/fr/la-cnil-publie-sa-strategie-europeenne-et-internationale-pour-2025-2028" class="menu-link menu-link-2" data-drupal-link-system-path="node/167037">La stratégie européenne et internationale de la CNIL</a>
+                      </li>
+              </ul>
+    
+              </li>
+                      <li class="menu-item menu-item-1">
+                                      
+            <div class="field-menu-push-visuel"><div>
+  
+  
+            <div class="field-media-image">  
+<img loading="lazy" src="./Guide RGPD du développeur _ CNIL_files/push_cnil.jpg" width="200" height="130" alt="" typeof="foaf:Image" class="img-responsive">
+
+
+</div>
+      
+</div>
+</div>
+      
+                    <a href="https://cnil.fr/fr/lhistoire-de-la-cnil-en-video" class="menu-link menu-link-1" data-drupal-link-system-path="node/163534">L’histoire de la CNIL en vidéo</a>
+                      </li>
+                      <li class="menu-item menu-item-1">
+                                    <a href="https://cnil.fr/fr/la-cnil/travailler-la-cnil" class="menu-link menu-link-1" data-drupal-link-system-path="node/871">Travailler à la CNIL</a>
+                      </li>
+                      <li class="menu-item menu-item-1">
+                                    <a href="https://cnil.fr/fr/marches-publics" class="menu-link menu-link-1" data-drupal-link-system-path="marches-publics">Marchés publics</a>
+                      </li>
+                      <li class="menu-item menu-item-1">
+                                    <a href="https://cnil.fr/fr/tag/consultation" class="menu-link menu-link-1" data-drupal-link-system-path="taxonomy/term/72">Consultations publiques</a>
+                      </li>
+              <li class="action">
+        <button type="button" class="js-dropdown-close dropdown-close">Fermer</button>
+      </li>
+          </ul>
+    
+              </li>
+                  <li class="search-button">
+        <button type="button" aria-expanded="false" aria-controls="cnil-search-form" class="search-btn js-search-btn">
+          <span class="sr-only">Rechercher</span>
+        </button>
+      </li>
+        </ul></nav>
+      
+    
+
+
+        
+        
+          <div class="nav--top-nav"><a href="https://cnil.fr/fr" class="fr is-active" hreflang="fr">Fr</a><a href="https://cnil.fr/en" class="en" hreflang="en">En</a><a href="https://cnil.fr/fr/gestion-des-cookies" class="cookies">Gestionnaire de cookies</a></div>
+
+
+      </div>
+    </div>
+  </div>
+  <div class="block-search-wrapper js-block-search-wrapper" role="search" style="display: none;">
+    <div class="cnil-search-form block block-cnil-search block-cnil-search-form-block" data-drupal-selector="cnil-search-form" id="block-search">
+  
+      <h2 class="visually-hidden">CNIL : Formulaire de recherche</h2>
+    
+      <form action="https://cnil.fr/fr/guide-rgpd-du-developpeur?utm_source=chatgpt.com" method="post" id="cnil-search-form" accept-charset="UTF-8">
+  
+
+
+
+
+
+
+
+<div class="form-item js-form-item form-type-textfield js-form-type-textfield form-item-keyword js-form-item-keyword form-group">
+      
+  <label for="edit-keyword" class="control-label">Poser une question ou rechercher un article, une délibération... </label>
+  
+  
+  <input data-drupal-selector="edit-keyword" class="form-text form-control" type="text" id="edit-keyword" name="keyword" value="" size="60" maxlength="128">
+
+  
+  
+  </div>
+<button data-drupal-selector="edit-submit" class="button js-form-submit form-submit btn-default btn" type="submit" id="edit-submit" name="op" value="Rechercher">Rechercher</button><input autocomplete="off" data-drupal-selector="form-95nr2gdlfxbaems9qzka5fppiuxzwen7nm481dpeopo" type="hidden" name="form_build_id" value="form-95nr2gdlFxBAemS9QzKA5FPPIuXZwen7Nm481DPEOPo"><input data-drupal-selector="edit-cnil-search-form" type="hidden" name="form_id" value="cnil_search_form">
+</form>
+
+  </div>
+
+  </div>
+
+</header>
+
+
+
+<main class="main-wrapper" id="main-content" role="main">
+  <div class="">
+
+    <div class="page">
+
+      
+      <section>
+        <div class="container">
+                  </div>
+
+                    <div class="region region-breadcrumb container">
+        <ol class="breadcrumb">
+          <li>
+                  <a href="https://cnil.fr/fr/particulier">Accueil</a>
+              </li>
+          <li class="active" aria-current="page">
+                  Guide RGPD du développeur
+              </li>
+      </ol>
+
+
+  </div>
+
+        
+        
+
+                  <div class="container">
+            
+          </div>
+        
+        <div class="container">
+                  </div>
+        <div class="container">
+                  </div>
+
+<div class="container">
+  <div class="layout--page-content">
+    <div class="layout-inner">
+        <div class="region region-content">
+    <div data-drupal-messages-fallback="" class="hidden"></div>  <div class="hub node-type-page-hub ctn-gen">
+    <div class="ctn-gen-titre js-zoom-wrapper zoom-wrapper" style="font-size: 18px;"><h1> 
+<span>Guide RGPD du développeur</span>
+ </h1></div>
+    <hr class="separator">
+        <div class="page-introduction js-zoom-wrapper zoom-wrapper clearfix" style="font-size: 18px;">
+      <div class="ctn-gen-introduction">
+<p>Le guide RGPD du développeur offre une première approche des grands principes du RGPD et des différents points d’attention à prendre en compte dans le déploiement d’applications respectueuses de la vie privée des utilisateurs.</p>
+</div>
+
+<p>Si vous avez un compte GitHub, <a href="https://github.com/LINCnil/Guide-RGPD-du-developpeur" target="_blank" title="Guide RGPD du développeur - GitHub - Nouvelle fenêtre">vous pouvez participer au guide RGPD du développeur</a>. Votre contribution sera examinée par la CNIL avant sa publication.</p>
+
+    </div>
+      <div class="page--tools"><div class="social"><ul><li><button class="icon-print print-btn print" onclick="#" type="button"><span class="sr-only">Imprimer l’article</span></button>
+</li><li><button class="icon-share-email email" onclick="#" type="button"><span class="sr-only">Partager cette page par courriel</span></button>
+</li></ul></div><div class="tools"><ul><li><button class="js-zoom-link decrease locked" data-zoom="-2" type="button"><span class="sr-only">Diminuer la taille de la police</span></button>
+</li><li><button class="js-zoom-link increase" data-zoom="2" type="button"><span class="sr-only">Augmenter la taille de la police</span></button>
+</li></ul></div></div>
+
+
+  <div class="content js-zoom-wrapper zoom-wrapper" style="font-size: 18px;">
+    <div class="row">
+  <div class="contenus">
+          <div class="col-xs-12 col-sm-6 bloc">
+        
+  <h2 class="titre">Développer en conformité avec le RGPD</h2>
+
+<a href="https://cnil.fr/fr/developper-en-conformite-avec-le-rgpd">
+
+  <div class="descriptif">Les étapes suivantes vous aideront dans le développement d'applications ou de sites webs respectueux de la vie privée :
+</div>
+
+</a>
+
+
+                  <hr>
+              </div>
+          <div class="col-xs-12 col-sm-6 bloc">
+        
+  <h2 class="titre">Identifier les données personnelles</h2>
+
+<a href="https://cnil.fr/fr/identifier-les-donnees-personnelles">
+
+  <div class="descriptif">Exemples de données personnelles
+
+
+	Lorsqu'elles sont relatives à des personnes physiques, les données suivantes sont des données personnelles :
+
+	
+		nom, prénom, pseudonyme, date de naissance;
+		photos, enregistrements sonores de voix;
+	…</div>
+
+</a>
+
+
+                  <hr>
+              </div>
+          <div class="col-xs-12 col-sm-6 bloc">
+        
+  <h2 class="titre">Préparer son développement</h2>
+
+<a href="https://cnil.fr/fr/preparer-son-developpement">
+
+  <div class="descriptif">Choix méthodologiques
+
+
+	Mettez la protection de la vie privée au cœur de vos développements en adoptant une méthodologie de vie privée dès la conception vie privée dès la conception (Privacy By Design).
+	Si vous utilisez des méthodes agiles…</div>
+
+</a>
+
+
+                  <hr>
+              </div>
+          <div class="col-xs-12 col-sm-6 bloc">
+        
+  <h2 class="titre">Sécuriser son environnement de développement</h2>
+
+<a href="https://cnil.fr/fr/securiser-son-environnement-de-developpement">
+
+  <div class="descriptif">Évaluez vos risques et adoptez les mesures de sécurité adéquates
+
+
+	Évaluez les risques dans les outils et les processus utilisés pour vos développements. Recensez vos mesures de sécurité existantes et définissez un plan d'action permettant d…</div>
+
+</a>
+
+
+                  <hr>
+              </div>
+          <div class="col-xs-12 col-sm-6 bloc">
+        
+  <h2 class="titre">Gérer son code source</h2>
+
+<a href="https://cnil.fr/fr/gerer-son-code-source">
+
+  <div class="descriptif">Paramétrez efficacement votre gestionnaire de code source, en pensant à sa sécurité
+
+
+	Un gestionnaire de code source est un logiciel permettant de stocker l'ensemble de votre code source et des fichiers associés, tout en conservant la…</div>
+
+</a>
+
+
+                  <hr>
+              </div>
+          <div class="col-xs-12 col-sm-6 bloc">
+        
+  <h2 class="titre">Faire un choix éclairé de son architecture</h2>
+
+<a href="https://cnil.fr/fr/faire-un-choix-eclaire-de-son-architecture">
+
+  <div class="descriptif">Etudier le parcours de ses données
+
+
+	Représentez et décrivez en amont du projet le fonctionnement attendu de votre projet, avec un schéma des flux de données et la description détaillée des processus mis en œuvre et des supports utilisés.
+…</div>
+
+</a>
+
+
+                  <hr>
+              </div>
+          <div class="col-xs-12 col-sm-6 bloc">
+        
+  <h2 class="titre">Sécuriser vos sites web, vos applications et vos serveurs</h2>
+
+<a href="https://cnil.fr/fr/securiser-vos-sites-web-vos-applications-et-vos-serveurs">
+
+  <div class="descriptif">Sécuriser les communications
+
+
+	Mettez en œuvre le protocole TLS version 1.2 ou 1.3 (en remplacement de SSL) sur tous les sites web et pour les transmissions de données de vos applications mobiles, par exemple avec LetsEncrypt, en utilisant…</div>
+
+</a>
+
+
+                  <hr>
+              </div>
+          <div class="col-xs-12 col-sm-6 bloc">
+        
+  <h2 class="titre">Minimiser les données collectées</h2>
+
+<a href="https://cnil.fr/fr/minimiser-les-donnees-collectees">
+
+  <div class="descriptif">Avant la collecte, pensez aux différents types de données que vous devez collecter et essayez de restreindre votre collecte au strict nécessaire
+
+
+	Réfléchissez aux différents types de données qui devront être collectées avant la mise en place d…</div>
+
+</a>
+
+
+                  <hr>
+              </div>
+          <div class="col-xs-12 col-sm-6 bloc">
+        
+  <h2 class="titre">Gérer les utilisateurs</h2>
+
+<a href="https://cnil.fr/fr/gerer-les-utilisateurs">
+
+  <div class="descriptif">Les bonne pratiques de gestion des utilisateurs
+
+
+	Tout commence par l'utilisation d’identifiants uniques et propres à chaque individu, qu'ils soient utilisateurs de votre application ou collaborateurs dans le développement.
+	Veillez à imposer…</div>
+
+</a>
+
+
+                  <hr>
+              </div>
+          <div class="col-xs-12 col-sm-6 bloc">
+        
+  <h2 class="titre">Maîtriser vos bibliothèques et vos SDK</h2>
+
+<a href="https://cnil.fr/fr/maitriser-vos-bibliotheques-et-vos-sdk">
+
+  <div class="descriptif">Faire un choix éclairé
+
+
+	Évaluez l'intérêt de l'ajout de chaque dépendance. Certaines briques logicielles couramment utilisées ne font que quelques lignes. Cependant chaque élément rajouté est une augmentation de la surface d'attaque de vos…</div>
+
+</a>
+
+
+                  <hr>
+              </div>
+          <div class="col-xs-12 col-sm-6 bloc">
+        
+  <h2 class="titre">Veiller à la qualité de votre code et sa documentation</h2>
+
+<a href="https://cnil.fr/fr/veiller-la-qualite-de-votre-code-et-sa-documentation">
+
+  <div class="descriptif">Documentez le code et l’architecture
+
+
+	La documentation est parfois laissée de côté au moment du développement, par manque de temps ou de visibilité sur l'ensemble du projet. Elle est pourtant cruciale pour la maintenabilité de votre projet :…</div>
+
+</a>
+
+
+                  <hr>
+              </div>
+          <div class="col-xs-12 col-sm-6 bloc">
+        
+  <h2 class="titre">Tester vos applications</h2>
+
+<a href="https://cnil.fr/fr/tester-vos-applications">
+
+  <div class="descriptif">Automatisez les tests
+
+
+	Les tests de développement (unitaires, fonctionnels, etc.) vont vérifier l’adéquation entre les spécifications et le fonctionnement du produit. Les tests de sécurité (tests à données aléatoires aussi appelés « fuzzing»,…</div>
+
+</a>
+
+
+                  <hr>
+              </div>
+          <div class="col-xs-12 col-sm-6 bloc">
+        
+  <h2 class="titre">Informer les personnes</h2>
+
+<a href="https://cnil.fr/fr/informer-les-personnes">
+
+  <div class="descriptif">Qui informer et quand le faire ?
+
+
+	Il faut informer les personnes concernées :
+	
+		aussi bien en cas de collecte directe des données&nbsp;c'est-à-dire lorsque des données sont recueillies directement auprès des personnes (exemples&nbsp;:…</div>
+
+</a>
+
+
+                  <hr>
+              </div>
+          <div class="col-xs-12 col-sm-6 bloc">
+        
+  <h2 class="titre">Préparer l'exercice des droits des personnes</h2>
+
+<a href="https://cnil.fr/fr/preparer-lexercice-des-droits-des-personnes">
+
+  <div class="descriptif">Les mesures minimales à mettre en place
+
+
+	Tous les organismes qui utilisent des données personnelles ont l’obligation d'indiquer où et comment les personnes peuvent exercer leurs droits relatifs à ces données. Vous pouvez par exemple mentionner…</div>
+
+</a>
+
+
+                  <hr>
+              </div>
+          <div class="col-xs-12 col-sm-6 bloc">
+        
+  <h2 class="titre">Gérer la durée de conservation des données</h2>
+
+<a href="https://cnil.fr/fr/gerer-la-duree-de-conservation-des-donnees">
+
+  <div class="descriptif">Les cycles de conservation des données
+
+
+	Le cycle de conservation des données à caractère personnel peut être divisé en trois phases successives distinctes :
+
+	
+		La base active ;
+		L’archivage intermédiaire ;
+		L’archivage définitif ou la…</div>
+
+</a>
+
+
+                  <hr>
+              </div>
+          <div class="col-xs-12 col-sm-6 bloc">
+        
+  <h2 class="titre">Prendre en compte les bases légales dans l’implémentation technique</h2>
+
+<a href="https://cnil.fr/fr/prendre-en-compte-les-bases-legales-dans-limplementation-technique">
+
+  <div class="descriptif">Définition des bases légales prévues par le RGPD
+
+
+	Dans le cadre d'un développement pour un organisme privé (entreprises, associations, etc.), les bases légales les plus souvent utilisées sont :
+	
+		Le contrat : le traitement est nécessaire à…</div>
+
+</a>
+
+
+              </div>
+          <div class="col-xs-12 col-sm-6 bloc">
+        
+  <h2 class="titre">Mesurer la fréquentation de vos sites web et de vos applications</h2>
+
+<a href="https://cnil.fr/fr/mesurer-la-frequentation-de-vos-sites-web-et-de-vos-applications">
+
+  <div class="descriptif">Bénéficier de l’exemption de consentement
+
+
+	La gestion d’un site web ou d’une application requiert presque systématiquement l’utilisation de statistiques de fréquentation et/ou de performance.&nbsp;Certains traceurs de mesure d’audience peuvent…</div>
+
+</a>
+
+
+              </div>
+      </div>
+</div>
+
+
+          <hr>
+      <div class="articles-associes"><h2>Les articles associés les plus consultés</h2>
+<div class="row"><div class="article col-xs-12 col-sm-4 col-md-4">
+  <div class="conteneur-article-associe">
+          
+<img alt="" src="./Guide RGPD du développeur _ CNIL_files/applications-mobiles.jpg" width="385" height="246" loading="lazy" typeof="foaf:Image" class="img-responsive">
+
+
+    
+    <div class="article-inner">
+      <div class="titre">
+        <a href="https://cnil.fr/fr/applications-mobiles-comment-integrer-des-sdk-et-respecter-la-vie-privee-des-utilisateurs">Applications mobiles : comment intégrer des SDK et respecter la vie privée des utilisateurs ?</a>
+      </div>
+                    <p class="date">21 janvier 2025</p>
+          </div>
+  </div>
+</div>
+<div class="article col-xs-12 col-sm-4 col-md-4">
+  <div class="conteneur-article-associe">
+          
+<img alt="" src="./Guide RGPD du développeur _ CNIL_files/web.jpg" width="385" height="246" loading="lazy" typeof="foaf:Image" class="img-responsive">
+
+
+    
+    <div class="article-inner">
+      <div class="titre">
+        <a href="https://cnil.fr/fr/la-cnil-publie-une-nouvelle-version-de-son-guide-rgpd-pour-lequipe-de-developpement">La CNIL publie une nouvelle version de son guide RGPD pour l'équipe de développement</a>
+      </div>
+                    <p class="date">13 décembre 2021</p>
+          </div>
+  </div>
+</div>
+<div class="article col-xs-12 col-sm-4 col-md-4">
+  <div class="conteneur-article-associe">
+    
+    <div class="article-inner">
+      <div class="titre">
+        <a href="https://cnil.fr/fr/documenter-le-code-et-larchitecture">Documenter le code et l’architecture</a>
+      </div>
+              <div class="introduction">Trop souvent, la documentation est laissée de côté car les développeurs n’ont pas le temps de la…</div>
+                    <p class="date">13 mai 2019</p>
+          </div>
+  </div>
+</div>
+</div>
+</div>
+
+    
+          <hr>
+      <div class="documents-associes"><h2 class="block-title">Les documents associés à cette thématique</h2>
+<div class="row view view-documents view-id-documents view-display-id-list_referenced view-mode-list">
+  
+    
+      
+      <div class="view-content">
+          <div class="documents col-xs-12 col-sm-6 col-md-4 views-row"><div>
+  
+  
+            <div class="field-thumbnail">  
+<img loading="lazy" src="./Guide RGPD du développeur _ CNIL_files/poster_10_conseils.png" width="98" height="139" alt="Affiche - 10 conseils pour rester net sur le web" typeof="foaf:Image" class="img-responsive">
+
+
+</div>
+      
+<div class="grid-inner">
+    
+            <div class="field-scald-collection">Affiche</div>
+      <div class="media-link-wrapper"><a href="https://cnil.fr/sites/default/files/atoms/files/poster_10-conseils-pour-rester-net-sur-le-web_ok.pdf" class="text-uppercase link-to-media media-type-document-link">Affiche - 10 conseils pour rester net sur le web</a></div>
+
+  </div>
+</div>
+</div>
+    <div class="documents col-xs-12 col-sm-6 col-md-4 views-row"><div>
+  
+  
+            <div class="field-thumbnail">  
+<img loading="lazy" src="./Guide RGPD du développeur _ CNIL_files/171019_fiche_risque_en_screen_rgb.jpg" width="197" height="139" typeof="foaf:Image" aria-hidden="true" class="img-responsive">
+
+
+</div>
+      
+<div class="grid-inner">
+    
+            <div class="field-scald-collection">Guidelines</div>
+      <div class="media-link-wrapper"><a href="https://cnil.fr/sites/default/files/atoms/files/171019_fiche_risque_en_cmjk.pdf" class="text-uppercase link-to-media media-type-document-link">Infografics - DPIA</a></div>
+
+  </div>
+</div>
+</div>
+    <div class="documents col-xs-12 col-sm-6 col-md-4 views-row"><div>
+  
+  
+            <div class="field-thumbnail">  
+<img loading="lazy" src="./Guide RGPD du développeur _ CNIL_files/application_pdf_16.png" width="105" height="139" typeof="foaf:Image" aria-hidden="true" class="img-responsive">
+
+
+</div>
+      
+<div class="grid-inner">
+    
+            <div class="field-scald-collection">Guidelines</div>
+      <div class="media-link-wrapper"><a href="https://cnil.fr/sites/default/files/atoms/files/20171013_wp248_rev01_enpdf_4.pdf" class="text-uppercase link-to-media media-type-document-link">Guidelines on Data Protection Impact Assessment (DPIA)</a></div>
+
+  </div>
+</div>
+</div>
+
+    </div>
+  
+          </div>
+</div>
+
+    
+  </div>
+  <div class="js-zoom-wrapper zoom-wrapper" style="font-size: 18px;">
+    <div class="general-tags"><ul><li><a href="https://cnil.fr/fr/tag/D%C3%A9veloppeur" hreflang="fr">#Développeur</a></li></ul></div>
+  </div>
+</div>
+
+
+  </div>
+
+    </div>
+  </div>
+</div>
+
+
+</section>
+</div>
+</div>
+</main>
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="cnildirect"><a href="https://cnil.fr/fr/cnil-direct?visiteur=part" class="direct" title="Besoin d'aide">Besoin d'aide</a></div>
+
+    
+
+          <nav role="navigation" aria-label="Navigation secondaire">
+
+  <div class="row">
+    <div class="col-sm-4 col-12">
+        <div class="site-branding">
+<img src="./Guide RGPD du développeur _ CNIL_files/logo-footer.png" alt="CNIL" typeof="foaf:Image" class="img-responsive">
+<p class="baseline">Commission Nationale de l’Informatique et des Libertés</p>
+</div>
+
+
+    </div>
+
+    <div class="col-sm-8 col-12 pull-right" style="min-height: 68px">
+      <div class="menu-footer-sitemap">
+        <div class="row">
+          
+          
+          
+  
+  <div class="well col-sm-4 col-md-4 col-lg-4 menuControl">
+
+                
+                              <div class="item">
+              <span class="menu-footer-sitemap-title">Mon quotidien</span>
+                                          
+                  <ul>
+                                        <li>
+                                  <a href="https://cnil.fr/fr/mon-quotidien/ma-securite-numerique" data-drupal-link-system-path="node/163997">Ma sécurité numérique</a>
+                
+                              </li>
+                                        <li>
+                                  <a href="https://cnil.fr/fr/mon-quotidien/sites-web-et-reseaux-sociaux" data-drupal-link-system-path="node/1026">Sites web et réseaux sociaux</a>
+                
+                              </li>
+                                        <li>
+                                  <a href="https://cnil.fr/fr/utiliser-votre-smartphone-et-vos-applications">Téléphones et applications</a>
+                
+                              </li>
+                                        <li>
+                                  <a href="https://cnil.fr/fr/technologies/objets-connectes" data-drupal-link-system-path="node/1128">Objets connectés</a>
+                
+                              </li>
+                                        <li>
+                                  <a href="https://cnil.fr/fr/thematiques/enfants-et-ados" data-drupal-link-system-path="node/858">Enfants et ados</a>
+                
+                              </li>
+                                        <li>
+                                  <a href="https://cnil.fr/fr/sante-particulier" data-drupal-link-system-path="node/164015">Santé</a>
+                
+                              </li>
+                                        <li>
+                                  <a href="https://cnil.fr/fr/mon-quotidien/social" data-drupal-link-system-path="node/166257">Social</a>
+                
+                              </li>
+                                        <li>
+                                  <a href="https://cnil.fr/fr/logement-particulier" data-drupal-link-system-path="node/164012">Logement</a>
+                
+                              </li>
+                                        <li>
+                                  <a href="https://cnil.fr/fr/travail-particuliers" data-drupal-link-system-path="node/164033">Travail</a>
+                
+                              </li>
+                                        <li>
+                                  <a href="https://cnil.fr/fr/particulier-intelligence-artificielle-ia" data-drupal-link-system-path="node/165258">Intelligence artificielle (IA)</a>
+                
+                              </li>
+                                        <li>
+                                  <a href="https://cnil.fr/fr/achats-et-publicite" data-drupal-link-system-path="node/164009">Achats et publicité</a>
+                
+                              </li>
+                                        <li>
+                                  <a href="https://cnil.fr/fr/mon-quotidien/banque-et-credit" data-drupal-link-system-path="node/164042">Banque/Assurance</a>
+                
+                              </li>
+                                        <li>
+                                  <a href="https://cnil.fr/fr/mon-quotidien/citoyennete" data-drupal-link-system-path="node/164039">Citoyenneté</a>
+                
+                              </li>
+                                        <li>
+                                  <a href="https://cnil.fr/fr/sport-amateur-hors-contrat/questions-reponses" data-drupal-link-system-path="node/9101">Sport</a>
+                
+                              </li>
+                                        <li>
+                                  <a href="https://cnil.fr/fr/transports-et-mobilite-particulier" data-drupal-link-system-path="node/166046">Transports et mobilité</a>
+                
+                              </li>
+                                        <li>
+                                  <a href="https://cnil.fr/fr/mon-quotidien/associations" data-drupal-link-system-path="node/164606">Vie associative</a>
+                
+                              </li>
+                      </ul>
+        
+          
+              
+               <hr class="menu-footer-sitemap-hr">             </div>
+                      <div class="item">
+              <span class="menu-footer-sitemap-title">La CNIL</span>
+                                          
+                  <ul>
+                                        <li>
+                                  <a href="https://cnil.fr/fr/la-cnil/les-missions-de-la-cnil" data-drupal-link-system-path="node/1190">Missions</a>
+                
+                                              
+        
+          
+                              </li>
+                                        <li>
+                                  <a href="https://cnil.fr/fr/la-cnil/fonctionnement-de-la-cnil" data-drupal-link-system-path="node/1101">Fonctionnement</a>
+                
+                                              
+        
+          
+                              </li>
+                                        <li>
+                                  <a href="https://cnil.fr/fr/la-cnil/en-europe-et-dans-le-monde" data-drupal-link-system-path="node/1176">En Europe et dans le monde</a>
+                
+                                              
+        
+          
+                              </li>
+                                        <li>
+                                  <a href="https://cnil.fr/fr/lhistoire-de-la-cnil-en-video" data-drupal-link-system-path="node/163534">L’histoire de la CNIL en vidéo</a>
+                
+                              </li>
+                                        <li>
+                                  <a href="https://cnil.fr/fr/la-cnil/travailler-la-cnil" data-drupal-link-system-path="node/871">Travailler à la CNIL</a>
+                
+                              </li>
+                                        <li>
+                                  <a href="https://cnil.fr/fr/marches-publics" data-drupal-link-system-path="marches-publics">Marchés publics</a>
+                
+                              </li>
+                                        <li>
+                                  <a href="https://cnil.fr/fr/tag/consultation" data-drupal-link-system-path="taxonomy/term/72">Consultations publiques</a>
+                
+                              </li>
+                      </ul>
+        
+          
+              
+                          </div>
+          
+        
+          
+
+      </div>
+  <div class="well col-sm-4 col-md-4 col-lg-4 menuControl">
+
+                
+                              <div class="item">
+              <span class="menu-footer-sitemap-title">Exercer mes droits</span>
+                                          
+                  <ul>
+                                        <li>
+                                  <a href="https://cnil.fr/fr/mes-demarches/les-droits-pour-maitriser-vos-donnees-personnelles" data-drupal-link-system-path="node/1191">Quels sont mes droits ?</a>
+                
+                                              
+        
+          
+                              </li>
+                                        <li>
+                                  <a href="https://cnil.fr/fr/agir/saisir-la-cnil" data-drupal-link-system-path="node/855">Saisir la CNIL</a>
+                
+                                              
+        
+          
+                              </li>
+                                        <li>
+                                  <a href="https://cnil.fr/fr/cnil-direct?visiteur=part" data-drupal-link-query="{&quot;visiteur&quot;:&quot;part&quot;}" data-drupal-link-system-path="cnil-direct">Questions/réponses</a>
+                
+                              </li>
+                      </ul>
+        
+          
+              
+                          </div>
+          
+        
+          
+
+      </div>
+  <div class="well col-sm-4 col-md-4 col-lg-4 menuControl">
+
+                
+                              <div class="item">
+              <span class="menu-footer-sitemap-title">À télécharger</span>
+                                          
+                  <ul>
+                                        <li>
+                                  <a href="https://cnil.fr/fr/mediatheque?field_scald_collection_tid=674" data-drupal-link-query="{&quot;field_scald_collection_tid&quot;:&quot;674&quot;}" data-drupal-link-system-path="mediatheque">Ressources pédagogiques</a>
+                
+                              </li>
+                                        <li>
+                                  <a href="https://cnil.fr/fr/mediatheque?field_scald_collection_tid=210" data-drupal-link-query="{&quot;field_scald_collection_tid&quot;:&quot;210&quot;}" data-drupal-link-system-path="mediatheque">Affiches</a>
+                
+                              </li>
+                                        <li>
+                                  <a href="https://cnil.fr/fr/mediatheque?field_scald_collection_tid=31" data-drupal-link-query="{&quot;field_scald_collection_tid&quot;:&quot;31&quot;}" data-drupal-link-system-path="mediatheque">Rapports et chiffres clés</a>
+                
+                              </li>
+                                        <li>
+                                  <a href="https://cnil.fr/fr/mediatheque?field_scald_collection_tid=116" data-drupal-link-query="{&quot;field_scald_collection_tid&quot;:&quot;116&quot;}" data-drupal-link-system-path="mediatheque">Cahiers Innovation &amp; Prospective</a>
+                
+                              </li>
+                                        <li>
+                                  <a href="https://cnil.fr/fr/mediatheque?field_scald_collection_tid=323" data-drupal-link-query="{&quot;field_scald_collection_tid&quot;:&quot;323&quot;}" data-drupal-link-system-path="mediatheque">Livres blancs</a>
+                
+                              </li>
+                      </ul>
+        
+          
+              
+                          </div>
+          
+        
+          
+
+      </div>
+
+
+          
+          
+        </div>
+      </div>
+    </div>
+
+    <div class="col-sm-4 col-12 custom_column">
+      <div class="menu-footer-policy">
+          <div class="social-links"><div class="title">Suivez-nous</div><ul><li><a href="http://twitter.com/cnil" class="twitter" title="twitter - CNIL" target="_blank">twitter</a></li><li><a href="https://fr.linkedin.com/company/cnil---commission-nationale-de-l%27informatique-et-des-libert-s" class="linkedin" title="linkedin - CNIL" target="_blank">linkedin</a></li></ul></div>
+
+        
+  
+        <ul>
+                <li>
+                  <a href="https://cnil.fr/fr/mediatheque" data-drupal-link-system-path="mediatheque">Médiathèque</a>
+                      </li>
+                <li>
+                  <a href="https://cnil.fr/fr/glossaire" data-drupal-link-system-path="glossaire">Glossaire</a>
+                      </li>
+                <li>
+                  <a href="https://cnil.fr/fr/lexique-francais-anglais-sur-la-protection-des-donnees" data-drupal-link-system-path="node/84640">Lexique FR-EN</a>
+                      </li>
+                <li>
+                  <a href="https://cnil.fr/fr/cnil-direct" data-drupal-link-system-path="cnil-direct">Besoin d'aide</a>
+                      </li>
+                <li>
+                  <a href="https://cnil.fr/fr/espace-presse" data-drupal-link-system-path="node/1180">Presse</a>
+                      </li>
+                <li>
+                  <span class="item-languages">Langue</span>
+                                  <ul>
+                <li>
+                  <a href="https://cnil.fr/fr" data-drupal-link-system-path="&lt;front&gt;">Fr</a>
+                      </li>
+                <li>
+                  <a href="https://www.cnil.fr/en/home">En</a>
+                      </li>
+        </ul>
+  
+              </li>
+                <li>
+                  <a href="https://cnil.fr/fr/gestion-des-cookies" data-drupal-link-system-path="gestion-des-cookies">Gestion des cookies</a>
+                      </li>
+                <li>
+                  <a href="https://forms.information.cnil.fr/603cfc32b95cee69378a54cd/4fR4m1PsT-W5cBQRkjVMmA/gNAvYERSS_Sl9nJsDCCU2Q/form.html" target="_blank">S'inscrire à la lettre d'information </a>
+                      </li>
+                <li>
+                  <a href="https://linc.cnil.fr/">Le Laboratoire d'Innovation Numérique de la CNIL (LINC)</a>
+                      </li>
+        </ul>
+  
+
+
+
+        
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+      <div class="menu-footer">
+        
+  
+
+                    <a href="https://cnil.fr/fr/mentions-legales" data-drupal-link-system-path="node/84679">Mentions légales</a>
+       |                       <a href="https://cnil.fr/fr/donnees-personnelles" data-drupal-link-system-path="node/84677">Données personnelles</a>
+       |                       <a href="https://cnil.fr/fr/accessibilite" data-drupal-link-system-path="node/9573">Accessibilité : partiellement conforme</a>
+       |                       <a href="https://cnil.fr/fr/informations-publiques" data-drupal-link-system-path="node/84655">Informations publiques</a>
+       |                       <a href="https://cnil.fr/fr/recrutement/offres" data-drupal-link-system-path="recrutement/offres">Recrutement</a>
+       |                       <a href="https://services.cnil.fr/">Mon compte</a>
+       |                       <a href="https://cnil.fr/fr/saisir-la-cnil/nous-contacter" data-drupal-link-system-path="node/745">Nous contacter</a>
+                  
+
+
+
+        
+      </div>
+    </div>
+  </div>
+  </nav>
+
+
+    
+  </div>
+</footer>
+
+
+  </div>
+
+<script>window.dataLayer = window.dataLayer || []; window.dataLayer.push({"drupalLanguage":"fr","drupalCountry":"FR","siteName":"CNIL","entityCreated":"1580141726","entityLangcode":"fr","entityStatus":"1","entityUid":"1217","entityUuid":"2c20018d-646f-4490-90ff-933e04dad51c","entityVid":"1069","entityName":"ccommercon","entityType":"node","entityBundle":"page_hub","entityId":"1070","entityTitle":"Guide RGPD du développeur","entityTaxonomy":{"mots_cles":{"285":"Développeur"},"type_article":{"41":"Actualités","43":"Articles","34":"Brèves","45":"Communiqués","46":"Fiches pratiques","47":"Les grands fichiers en fiches","48":"Questions - Réponses"},"collection":{"28":"Fiche pratique","29":"Guide","30":"Pack","31":"Rapport annuel"},"thematique":{"69":"Internet - Technologies"}},"userUid":0});</script>
+
+<script type="application/json" data-drupal-selector="drupal-settings-json">{"path":{"baseUrl":"\/","pathPrefix":"fr\/","currentPath":"node\/1070","currentPathIsAdmin":false,"isFront":false,"currentLanguage":"fr","currentQuery":{"utm_source":"chatgpt.com"}},"pluralDelimiter":"\u0003","suppressDeprecationErrors":true,"tacjs":{"dialog":{"privacyUrl":"","bodyPosition":"bottom","hashtag":"#tarteaucitron","cookieName":"tarteaucitron","orientation":"bottom","groupServices":false,"serviceDefaultState":"wait","showAlertSmall":false,"cookieslist":false,"showIcon":false,"iconSrc":"","iconPosition":"BottomRight","adblocker":false,"DenyAllCta":true,"AcceptAllCta":true,"highPrivacy":true,"handleBrowserDNTRequest":false,"removeCredit":true,"moreInfoLink":true,"useExternalCss":true,"useExternalJs":true,"cookieDomain":"","readmoreLink":"","mandatory":true,"mandatoryCta":false,"closePopup":false,"customCloserId":"","showDialog":0},"services":{"amplitude":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"abtasty":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"metrica":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"addthis":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"addtoanyfeed":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"addtoanyshare":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"aduptech_ads":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"aduptech_conversion":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"aduptech_retargeting":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"alexa":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"amazon":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"calameo":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"clicky":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"clicmanager":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"contentsquare":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"crazyegg":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"clarity":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"criteo":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"dailymotion":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"datingaffiliation":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"datingaffiliationpopup":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"disqus":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"ekomi":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"etracker":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"facebook":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"facebooklikebox":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"facebookcomment":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"ferank":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"simpleanalytics":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"ferankpub":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"getplus":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"gplus":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"gplusbadge":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"adsense":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":true},"googlepartners":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"adsensesearchform":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"adsensesearchresult":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"googleadwordsconversion":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"googleadwordsremarketing":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"gajs":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"analytics":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"gtag":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"googlemaps":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"googlemapssearch":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"googletagmanager":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"multiplegoogletagmanager":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"googlefonts":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"hubspot":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"jsapi":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"twitterwidgetsapi":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"recaptcha":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"linkedin":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"mautic":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"microsoftcampaignanalytics":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"pinterest":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"prelinker":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"prezi":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"pubdirecte":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"purechat":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"shareaholic":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"shareasale":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"sharethis":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"slideshare":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"soundcloud":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"statcounter":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"timelinejs":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"tagcommander":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"typekit":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"twenga":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"twitter":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"twitterembed":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"twittertimeline":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"twitteruwt":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"uservoice":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"vimeo":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"visualrevenue":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"verizondottag":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"vshop":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"wysistat":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"xiti":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"atinternet":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"youtube":{"status":false,"languages":[],"readMore":"test","readmoreLink":"","needConsent":false},"zopim":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"kameleoon":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"linkedininsighttag":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"facebookpixel":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"issuu":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"webmecanik":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"multiplegtag":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"koban":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"matomo":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"matomohightrack":{"status":true,"languages":{"fr":"fr"},"readMore":"","readmoreLink":"","needConsent":false},"hotjar":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"bingads":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"adform":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"activecampaign":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":true},"tawkto":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"getquanty":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"youtubeapi":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"faciliti":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"userlike":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"adobeanalytics":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"woopra":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"compteur":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"onesignal":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"stonly":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"serviceperso":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"artetv":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"affilae":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"criteoonetag":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"outbrain":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"pinterestpixel":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"xandr":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"xandrconversion":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"xandrsegment":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"firebase":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"matomocloud":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"openwebanalytics":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"pardot":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"plezi":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"sharpspring":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"visiblee":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"genially":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"helloasso":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"m6meteo":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"marketomunchkin":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"meteofrance":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"mtcaptcha":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"pingdom":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"gagenda":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"gallica":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"gdocs":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"gforms":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"goptimize":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"gsheets":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"gslides":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"hcaptcha":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"maps_noapi":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"studizz":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"discord":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"facebookpost":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"instagram":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"elfsight":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"intercomChat":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"smartsupp":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"acast":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"archive":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"ausha":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"bandcamp":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"canalu":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"deezer":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"fculture":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"mixcloud":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"podcloud":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"spotify":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"webtvnu":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"adsenseauto":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"adsensesearch":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"antvoice":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"doubleclick":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"googleads":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"klaviyo":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"kwanko":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"leadforensics":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"microanalytics":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"piwikpro":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"plausible":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"snapchat":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"tiktok":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"userpilot":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"weborama":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"wysistathightrack":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"arcio":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"geoportail":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"matomotm":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"myfeelback":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"openstreetmap":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"crisp":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"robofabrica":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"trustpilot":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"ubib":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"facebookcustomerchat":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false},"videas":{"status":false,"languages":[],"readMore":"","readmoreLink":"","needConsent":false}},"user":[],"texts":{"title":"Gestion de vos pr\u00e9f\u00e9rences sur les cookies (t\u00e9moins de connexion)"},"expire":180},"dataLayer":{"defaultLang":"fr","languages":{"fr":{"id":"fr","name":"French","direction":"ltr","weight":-10},"en":{"id":"en","name":"English","direction":"ltr","weight":-9}}},"matomo":{"disableCookies":false,"trackMailto":true},"cnil_config":{"tarteaucitron":"facebook,twitter,youtube,dailymotion"},"bootstrap":{"forms_has_error_value_toggle":1,"tooltip_enabled":1,"tooltip_animation":1,"tooltip_container":"body","tooltip_delay":"0","tooltip_html":0,"tooltip_placement":"auto left","tooltip_selector":"","tooltip_trigger":"hover","modal_animation":1,"modal_backdrop":"true","modal_focus_input":1,"modal_keyboard":1,"modal_select_text":1,"modal_show":1,"modal_size":"","popover_enabled":1,"popover_animation":1,"popover_auto_close":1,"popover_container":"body","popover_content":"","popover_delay":"0","popover_html":0,"popover_placement":"right","popover_selector":"","popover_title":"","popover_trigger":"click"},"field_group":{"html_element":{"mode":"associated","context":"view","settings":{"classes":"grid-inner","id":"","element":"div","show_label":false,"label_element":"h3","label_element_classes":"","attributes":"","effect":"none","speed":"fast"}}},"ajaxTrustedUrl":{"form_action_p_pvdeGsVG5zNF_XLGPTvYSKCf43t8qZYSwcfZl2uzM":true},"send_mail_settings":{"title":"CNIL.fr \u003E Guide RGPD du d\u00e9veloppeur","body":"Guide RGPD du d\u00e9veloppeur"},"user":{"uid":0,"permissionsHash":"e91320d4ba65c28343200be970ecf156d2f8f2531d36c481286fb5898cc60dbd"}}</script>
+<script src="./Guide RGPD du développeur _ CNIL_files/jquery.min.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/underscore-min.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/once.min.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/fr_WDxFA2r49JBSRCFKQxTY_ogFWB4ieLusK-3KRukSnqU.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/drupalSettingsLoader.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/drupal.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/drupal.init.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/bootstrap-pre-init.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/drupal.bootstrap.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/attributes.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/theme.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/popover.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/tooltip.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/html5shiv.min.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/alert.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/carousel.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/collapse.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/dropdown.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/modal.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/tooltip(1).js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/popover(1).js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/tab.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/onglets.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/respond.min.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/page.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/bef-buttons.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/alert(1).js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/carousel(1).js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/collapse(1).js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/dropdown(1).js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/modal(1).js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/tooltip(2).js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/popover(2).js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/tab(1).js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/slick.min.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/jquery.mousewheel.min.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/respond.min(1).js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/jquery.mCustomScrollbar.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/page(1).js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/header.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/accessibility.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/main.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/display_cookies.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/matomo(1).js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/debounce.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/announce.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/OpenLayers.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/cnil_contenu_generique.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/user-space-switcher.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/ZeroClipboard.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/video.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/tarteaucitron.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/tarteaucitron.services.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/main(1).js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/tarteaucitron.services(1).js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/main(2).js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/social.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/datalayer.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/matomo(2).js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/tarteaucitron.fr.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/webform.behaviors.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/states.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/states(1).js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/webform.states.js.téléchargement"></script>
+<script src="./Guide RGPD du développeur _ CNIL_files/webform_bootstrap.states.js.téléchargement"></script>
+
+
+
+<div id="drupal-live-announce" class="visually-hidden" aria-live="polite" aria-busy="false"></div><div id="tarteaucitronRoot" data-nosnippet="true" lang="fr" role="region" aria-labelledby="tac_title"><div role="heading" aria-level="2" id="tac_title" class="tac_visually-hidden">Gestion de vos préférences sur les cookies (témoins de connexion)</div><div id="tarteaucitronPremium"></div><button type="button" id="tarteaucitronBack" aria-label="Fermer" title="Fermer"></button><div id="tarteaucitron" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" tabindex="-1">   <button type="button" id="tarteaucitronClosePanel" aria-describedby="dialogTitle">       Fermer   </button>   <div id="tarteaucitronServices">      <div class="tarteaucitronLine tarteaucitronMainLine tarteaucitronIsAllowed" id="tarteaucitronMainLineOffset">         <span class="tarteaucitronH1" role="heading" aria-level="2" id="dialogTitle">Gestion de vos préférences sur les cookies (témoins de connexion)</span>         <div id="tarteaucitronInfo">         En autorisant ces services tiers, vous acceptez le dépôt et la lecture de cookies et l'utilisation de technologies de suivi nécessaires à leur bon fonctionnement.         </div>         <div class="tarteaucitronName">            <span class="tarteaucitronH2" role="heading" aria-level="3">Préférences pour tous les services</span>         </div>         <div class="tarteaucitronAsk" id="tarteaucitronScrollbarAdjust">            <button aria-label="undefined : Tout accepter" type="button" id="tarteaucitronAllAllowed" class="tarteaucitronAllow tarteaucitronIsSelected" aria-pressed="true">               <span class="tarteaucitronCheck" aria-hidden="true"></span> Tout accepter            </button>             <button aria-label="undefined : Tout refuser" type="button" id="tarteaucitronAllDenied" class="tarteaucitronDeny" aria-pressed="false">               <span class="tarteaucitronCross" aria-hidden="true"></span> Tout refuser            </button>         </div>      </div>      <div class="tarteaucitronBorder">         <div class="clear"></div><ul><li id="tarteaucitronServicesTitle_mandatory"><div class="tarteaucitronTitle">   <button type="button" tabindex="-1"><span class="tarteaucitronPlus" aria-hidden="true"></span> Cookies obligatoires</button></div><ul id="tarteaucitronServices_mandatory"><li class="tarteaucitronLine">   <div class="tarteaucitronName">       <span class="tarteaucitronH3" role="heading" aria-level="4">Ce site utilise des cookies nécessaires à son bon fonctionnement qui ne peuvent pas être désactivés.</span>       <span class="tarteaucitronListCookies" aria-hidden="true"></span><br>   </div></li></ul></li>         <li id="tarteaucitronServicesTitle_api" class="tarteaucitronHidden">            <div class="tarteaucitronTitle" role="heading" aria-level="3">               <button type="button" class="catToggleBtn" aria-expanded="false" data-cat="tarteaucitronDetailsapi" data-index="0"><span class="tarteaucitronPlus" aria-hidden="true"></span> APIs</button>            </div>            <div id="tarteaucitronDetailsapi" class="tarteaucitronDetails tarteaucitronInfoBox">               Les APIs permettent de charger des scripts : géolocalisation, moteurs de recherche, traductions, ...            </div>         <ul id="tarteaucitronServices_api"></ul></li>         <li id="tarteaucitronServicesTitle_other" class="tarteaucitronHidden">            <div class="tarteaucitronTitle" role="heading" aria-level="3">               <button type="button" class="catToggleBtn" aria-expanded="false" data-cat="tarteaucitronDetailsother" data-index="1"><span class="tarteaucitronPlus" aria-hidden="true"></span> Autre</button>            </div>            <div id="tarteaucitronDetailsother" class="tarteaucitronDetails tarteaucitronInfoBox">               Services visant à afficher du contenu web.            </div>         <ul id="tarteaucitronServices_other"></ul></li>         <li id="tarteaucitronServicesTitle_comment" class="tarteaucitronHidden">            <div class="tarteaucitronTitle" role="heading" aria-level="3">               <button type="button" class="catToggleBtn" aria-expanded="false" data-cat="tarteaucitronDetailscomment" data-index="2"><span class="tarteaucitronPlus" aria-hidden="true"></span> Commentaires</button>            </div>            <div id="tarteaucitronDetailscomment" class="tarteaucitronDetails tarteaucitronInfoBox">               Les gestionnaires de commentaires facilitent le dépôt de vos commentaires et luttent contre le spam.            </div>         <ul id="tarteaucitronServices_comment"></ul></li>         <li id="tarteaucitronServicesTitle_google" class="tarteaucitronHidden">            <div class="tarteaucitronTitle" role="heading" aria-level="3">               <button type="button" class="catToggleBtn" aria-expanded="false" data-cat="tarteaucitronDetailsgoogle" data-index="3"><span class="tarteaucitronPlus" aria-hidden="true"></span> Consentement spécifique aux services Google</button>            </div>            <div id="tarteaucitronDetailsgoogle" class="tarteaucitronDetails tarteaucitronInfoBox">               Google peut utiliser vos données pour la mesure d'audience, la performance publicitaire ou pour vous proposer des annonces personnalisées.            </div>         <ul id="tarteaucitronServices_google"></ul></li>         <li id="tarteaucitronServicesTitle_analytic" class="tarteaucitronHidden" style="display: block;">            <div class="tarteaucitronTitle" role="heading" aria-level="3">               <button type="button" class="catToggleBtn" aria-expanded="false" data-cat="tarteaucitronDetailsanalytic" data-index="4"><span class="tarteaucitronPlus" aria-hidden="true"></span> Mesure d'audience</button>            </div>            <div id="tarteaucitronDetailsanalytic" class="tarteaucitronDetails tarteaucitronInfoBox">               Les services de mesure d'audience permettent de générer des statistiques de fréquentation utiles à l'amélioration du site.            </div>         <ul id="tarteaucitronServices_analytic"><li id="matomohightrackLine" class="tarteaucitronLine tarteaucitronIsAllowed">   <div class="tarteaucitronName">       <span class="tarteaucitronH3" role="heading" aria-level="4">Matomo</span>       <div class="tarteaucitronStatusInfo">          <span class="tacCurrentStatus" id="tacCurrentStatusmatomohightrack">undefined</span>          <span class="tarteaucitronReadmoreSeparator"> - </span>          <span id="tacCLmatomohightrack" class="tarteaucitronListCookies">Ce service n'a déposé aucun cookie.</span>       </div>       <a href="https://tarteaucitron.io/service/matomohightrack/" target="_blank" rel="noreferrer noopener nofollow" title="En savoir plus : Détail des cookies Matomo sur notre site (nouvelle fenêtre)" class="tarteaucitronReadmoreInfo">En savoir plus</a>       <span class="tarteaucitronReadmoreSeparator"> - </span>       <a href="https://matomo.org/faq/general/faq_146/" target="_blank" rel="noreferrer noopener" title="Voir le site officiel Matomo (nouvelle fenêtre)" class="tarteaucitronReadmoreOfficial">Voir le site officiel</a>   </div>   <div class="tarteaucitronAsk">       <button type="button" aria-label="Autoriser Matomo" id="matomohightrackAllowed" class="tarteaucitronAllow" aria-pressed="true">           <span class="tarteaucitronCheck" aria-hidden="true"></span> Autoriser       </button>        <button type="button" aria-label="Interdire Matomo" id="matomohightrackDenied" class="tarteaucitronDeny" aria-pressed="false">           <span class="tarteaucitronCross" aria-hidden="true"></span> Interdire       </button>   </div></li></ul></li>         <li id="tarteaucitronServicesTitle_ads" class="tarteaucitronHidden">            <div class="tarteaucitronTitle" role="heading" aria-level="3">               <button type="button" class="catToggleBtn" aria-expanded="false" data-cat="tarteaucitronDetailsads" data-index="5"><span class="tarteaucitronPlus" aria-hidden="true"></span> Régies publicitaires</button>            </div>            <div id="tarteaucitronDetailsads" class="tarteaucitronDetails tarteaucitronInfoBox">               Les régies publicitaires permettent de générer des revenus en commercialisant les espaces publicitaires du site.            </div>         <ul id="tarteaucitronServices_ads"></ul></li>         <li id="tarteaucitronServicesTitle_social" class="tarteaucitronHidden">            <div class="tarteaucitronTitle" role="heading" aria-level="3">               <button type="button" class="catToggleBtn" aria-expanded="false" data-cat="tarteaucitronDetailssocial" data-index="6"><span class="tarteaucitronPlus" aria-hidden="true"></span> Réseaux sociaux</button>            </div>            <div id="tarteaucitronDetailssocial" class="tarteaucitronDetails tarteaucitronInfoBox">               Les réseaux sociaux permettent d'améliorer la convivialité du site et aident à sa promotion via les partages.            </div>         <ul id="tarteaucitronServices_social"></ul></li>         <li id="tarteaucitronServicesTitle_support" class="tarteaucitronHidden">            <div class="tarteaucitronTitle" role="heading" aria-level="3">               <button type="button" class="catToggleBtn" aria-expanded="false" data-cat="tarteaucitronDetailssupport" data-index="7"><span class="tarteaucitronPlus" aria-hidden="true"></span> Support</button>            </div>            <div id="tarteaucitronDetailssupport" class="tarteaucitronDetails tarteaucitronInfoBox">               Les services de support vous permettent d'entrer en contact avec l'équipe du site et d'aider à son amélioration.            </div>         <ul id="tarteaucitronServices_support"></ul></li>         <li id="tarteaucitronServicesTitle_video" class="tarteaucitronHidden">            <div class="tarteaucitronTitle" role="heading" aria-level="3">               <button type="button" class="catToggleBtn" aria-expanded="false" data-cat="tarteaucitronDetailsvideo" data-index="8"><span class="tarteaucitronPlus" aria-hidden="true"></span> Vidéos</button>            </div>            <div id="tarteaucitronDetailsvideo" class="tarteaucitronDetails tarteaucitronInfoBox">               Les services de partage de vidéo permettent d'enrichir le site de contenu multimédia et augmentent sa visibilité.            </div>         <ul id="tarteaucitronServices_video"></ul></li>             <li id="tarteaucitronNoServicesTitle" class="tarteaucitronLine" style="display: none;">Ce site n'utilise aucun cookie nécessitant votre consentement.</li>         </ul>         <div class="tarteaucitronHidden tarteaucitron-spacer-20" id="tarteaucitronScrollbarChild"></div>       </div>   <div id="tarteaucitronSave"><button class="tarteaucitronAllow" id="tarteaucitronSaveButton">undefined</button></div></div></div><div tabindex="-1" id="tarteaucitronAlertBig" class="tarteaucitronAlertBigBottom" style="opacity: 0; display: none;">   <span id="tarteaucitronDisclaimerAlert" role="paragraph">       Ce site utilise des cookies et vous donne le contrôle sur ceux que vous souhaitez activer   </span>   <button aria-label="undefined : Tout accepter" type="button" class="tarteaucitronCTAButton tarteaucitronAllow" id="tarteaucitronPersonalize2" aria-describedby="tarteaucitronDisclaimerAlert">       <span class="tarteaucitronCheck" aria-hidden="true"></span> Tout accepter   </button>   <button type="button" class="tarteaucitronCTAButton tarteaucitronDeny" id="tarteaucitronAllDenied2" aria-describedby="tarteaucitronDisclaimerAlert" aria-label="undefined : Tout refuser">       <span class="tarteaucitronCross" aria-hidden="true"></span> Tout refuser   </button>   <button type="button" id="tarteaucitronCloseAlert" aria-describedby="tarteaucitronDisclaimerAlert" aria-label="Personnaliser undefined" title="Personnaliser undefined">       Personnaliser   </button></div><div id="tarteaucitronPercentage" style="display: none;"></div></div></body></html>
