@@ -2,3 +2,4 @@
 __pycache__/
 *.pyc
 .vscode/
+src/output/corpus_chunks_embeddings.json
