@@ -3,6 +3,11 @@
 import logging
 
 from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel, Field, field_validator
+
+from src.rag.rag_pipeline import answer_question
+
+from src.search.semantic_search import semantic_search
 
 from src.vectorstore.vector_store import (
     COLLECTION_NAME,
@@ -89,3 +94,44 @@ def stats():
         "embedding_dimension": DIMENSION,
         "database_path": "data/chromadb/",
     }
+
+
+@app.get("/search")
+def search(q: str, top_k: int = 5):
+    try:
+        results = semantic_search(q, top_k=top_k)
+    except ValueError as error:
+        raise HTTPException(status_code=400, detail=str(error)) from error
+    except Exception as error:
+        logger.exception("Échec de la recherche sémantique")
+        raise HTTPException(
+            status_code=503,
+            detail="Recherche indisponible : vérifier le modèle ONNX local et ChromaDB.",
+        ) from error
+    return {"query": q, "top_k": top_k, "results": results}
+
+
+class ChatRequest(BaseModel):
+    question: str = Field(strict=True, min_length=1)
+    top_k: int = Field(default=5, strict=True, gt=0)
+
+    @field_validator("question")
+    @classmethod
+    def validate_question(cls, value):
+        if not value.strip():
+            raise ValueError("question doit être une chaîne non vide.")
+        return value
+
+
+@app.post("/chat")
+def chat(request: ChatRequest):
+    try:
+        return answer_question(request.question, request.top_k)
+    except ValueError as error:
+        raise HTTPException(status_code=400, detail=str(error)) from error
+    except RuntimeError as error:
+        logger.exception("Échec du pipeline RAG local")
+        raise HTTPException(status_code=503, detail=str(error)) from error
+    except Exception as error:
+        logger.exception("Erreur inattendue du pipeline RAG")
+        raise HTTPException(status_code=500, detail="Erreur du pipeline RAG local.") from error
