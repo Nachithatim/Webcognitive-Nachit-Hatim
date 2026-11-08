@@ -1,0 +1,118 @@
+{
+  "documents_total": 30,
+  "chunks_total": 6071,
+  "formats": {
+    "pdf": 18,
+    "html": 5,
+    "docx": 3,
+    "txt": 4
+  },
+  "document_characters": {
+    "mean": 62250.36666666667,
+    "min": 1008,
+    "max": 410636
+  },
+  "chunk_characters": {
+    "mean": 409.9581617525943,
+    "min": 156,
+    "max": 499
+  },
+  "chunks_per_document": {
+    "1": 337,
+    "2": 68,
+    "3": 131,
+    "4": 19,
+    "5": 37,
+    "6": 9,
+    "7": 31,
+    "8": 7,
+    "9": 419,
+    "10": 1320,
+    "11": 416,
+    "12": 437,
+    "13": 421,
+    "14": 692,
+    "15": 145,
+    "16": 5,
+    "17": 5,
+    "18": 4,
+    "19": 3,
+    "20": 3,
+    "21": 122,
+    "22": 55,
+    "23": 351,
+    "24": 389,
+    "25": 162,
+    "26": 470,
+    "27": 3,
+    "28": 3,
+    "29": 4,
+    "30": 3
+  },
+  "top_documents_by_chunks": [
+    {
+      "document_id": 10,
+      "filename": "02_rgpd_reglement_ue_2016_679.pdf",
+      "chunks": 1320
+    },
+    {
+      "document_id": 14,
+      "filename": "08_reutilisation_donnees_CNIL.pdf",
+      "chunks": 692
+    },
+    {
+      "document_id": 26,
+      "filename": "30_interet_legitime_EDPB.pdf",
+      "chunks": 470
+    },
+    {
+      "document_id": 12,
+      "filename": "06_rgpd_consentement_EDPB.pdf",
+      "chunks": 437
+    },
+    {
+      "document_id": 13,
+      "filename": "07_violation_donnees_RGPD_EDPB.pdf",
+      "chunks": 421
+    },
+    {
+      "document_id": 9,
+      "filename": "01_guide_securite_donnees_CNIL_2024.pdf",
+      "chunks": 419
+    },
+    {
+      "document_id": 11,
+      "filename": "05_rgpd_privacy_by_design_EDPB.pdf",
+      "chunks": 416
+    },
+    {
+      "document_id": 24,
+      "filename": "28_transparence_RGPD_EDPB.pdf",
+      "chunks": 389
+    },
+    {
+      "document_id": 23,
+      "filename": "27_guide_DPO_CNIL.pdf",
+      "chunks": 351
+    },
+    {
+      "document_id": 1,
+      "filename": "04_guidelines_DSA_RGPD_EDPB.docx",
+      "chunks": 337
+    }
+  ],
+  "keyword_frequencies": {
+    "consentement": 781,
+    "données personnelles": 213,
+    "CNIL": 310,
+    "effacement": 57,
+    "rectification": 50,
+    "portabilité": 26,
+    "opposition": 55,
+    "violation": 460,
+    "AIPD": 51,
+    "DPO": 434,
+    "responsable du traitement": 784,
+    "sous-traitant": 368
+  }
+}
