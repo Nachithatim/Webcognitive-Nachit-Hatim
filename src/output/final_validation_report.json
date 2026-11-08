@@ -1,0 +1,177 @@
+{
+  "created_at": "2026-11-08T15:56:20.720240+00:00",
+  "checks": {
+    "artifacts_and_analytics": "OK",
+    "structure_and_syntax": "OK",
+    "parsing_preprocessing_chunking_in_memory": "OK",
+    "chromadb_and_semantic_search": "OK",
+    "streamlit_and_dataviz": "OK",
+    "protected_files_unchanged": "OK"
+  },
+  "questions": [
+    {
+      "question": "Dans quel délai une violation de données présentant un risque doit-elle être notifiée à la CNIL ?",
+      "results_count": 5,
+      "best_source": "07_violation_donnees_RGPD_EDPB.pdf",
+      "best_score": 0.7175723314285278,
+      "status": "OK"
+    },
+    {
+      "question": "Qu'est-ce qu'une donnée à caractère personnel selon le RGPD ?",
+      "results_count": 5,
+      "best_source": "22_AIPD_CNIL.pdf",
+      "best_score": 0.731293261051178,
+      "status": "OK"
+    },
+    {
+      "question": "Quelle approche permet d'intégrer la protection des données dès la conception d'un projet informatique ?",
+      "results_count": 5,
+      "best_source": "05_rgpd_privacy_by_design_EDPB.pdf",
+      "best_score": 0.7626327276229858,
+      "status": "OK"
+    },
+    {
+      "question": "Quel article du RGPD concerne la protection des données dès la conception et par défaut ?",
+      "results_count": 5,
+      "best_source": "05_rgpd_privacy_by_design_EDPB.pdf",
+      "best_score": 0.8199158310890198,
+      "status": "OK"
+    },
+    {
+      "question": "Quelles sont les principales conditions pour qu'un consentement soit valable au sens du RGPD ?",
+      "results_count": 5,
+      "best_source": "06_rgpd_consentement_EDPB.pdf",
+      "best_score": 0.797844648361206,
+      "status": "OK"
+    },
+    {
+      "question": "Quel droit permet à une personne de demander la suppression de ses données personnelles ?",
+      "results_count": 5,
+      "best_source": "16_droit_effacement_CNIL.txt",
+      "best_score": 0.7324750423431396,
+      "status": "OK"
+    },
+    {
+      "question": "Quel droit permet de récupérer certaines données personnelles afin de les transmettre à un autre service ?",
+      "results_count": 5,
+      "best_source": "18_droit_portabilite_CNIL.txt",
+      "best_score": 0.7068871259689331,
+      "status": "OK"
+    },
+    {
+      "question": "Quel est le rôle général d'une analyse d'impact relative à la protection des données (AIPD) ?",
+      "results_count": 5,
+      "best_source": "01_guide_securite_donnees_CNIL_2024.pdf",
+      "best_score": 0.8192500472068787,
+      "status": "OK"
+    },
+    {
+      "question": "Quel acteur traite des données personnelles pour le compte d'un responsable de traitement ?",
+      "results_count": 5,
+      "best_source": "02_rgpd_reglement_ue_2016_679.pdf",
+      "best_score": 0.809151291847229,
+      "status": "OK"
+    },
+    {
+      "question": "Quel droit permet à une personne de demander la correction de données personnelles inexactes ?",
+      "results_count": 5,
+      "best_source": "09_droits_personnes_CNIL.html",
+      "best_score": 0.7133563756942749,
+      "status": "OK"
+    },
+    {
+      "question": "Quel est le délai normal pour répondre à une demande d'exercice d'un droit concernant les données personnelles ?",
+      "results_count": 5,
+      "best_source": "02_rgpd_reglement_ue_2016_679.pdf",
+      "best_score": 0.7087337970733643,
+      "status": "OK"
+    },
+    {
+      "question": "Quels sont les trois éléments principaux à examiner pour utiliser l'intérêt légitime comme base légale ?",
+      "results_count": 5,
+      "best_source": "06_rgpd_consentement_EDPB.pdf",
+      "best_score": 0.6242009401321411,
+      "status": "OK"
+    }
+  ],
+  "errors": [],
+  "scope": "Technique ; pertinence et réponses à vérifier humainement",
+  "documents": 30,
+  "chunks": 6071,
+  "embedding_dimension": 384,
+  "collection": "rgpd_corpus",
+  "services": {
+    "fastapi": "OK",
+    "ollama": "OK",
+    "rag": "OK",
+    "endpoints": {
+      "/": "OK",
+      "/health": "OK",
+      "/stats": "OK",
+      "/search": "OK"
+    },
+    "chat_response": {
+      "question": "Dans quel délai une violation de données présentant un risque doit-elle être notifiée à la CNIL ?",
+      "answer": "Il n'est pas explicitement indiqué dans le contexte fourni quel délai une violation de données présentant un risque doit être notifiée à la CNIL.",
+      "sources": [
+        {
+          "rank": 1,
+          "filename": "07_violation_donnees_RGPD_EDPB.pdf",
+          "pages": [
+            21
+          ],
+          "chunk_id": 3470,
+          "document_id": 13,
+          "similarity_score": 0.7175723314285278
+        },
+        {
+          "rank": 2,
+          "filename": "07_violation_donnees_RGPD_EDPB.pdf",
+          "pages": [
+            29,
+            30
+          ],
+          "chunk_id": 3580,
+          "document_id": 13,
+          "similarity_score": 0.7066870927810669
+        },
+        {
+          "rank": 3,
+          "filename": "07_violation_donnees_RGPD_EDPB.pdf",
+          "pages": [
+            25
+          ],
+          "chunk_id": 3525,
+          "document_id": 13,
+          "similarity_score": 0.6997500658035278
+        },
+        {
+          "rank": 4,
+          "filename": "07_violation_donnees_RGPD_EDPB.pdf",
+          "pages": [
+            34,
+            35
+          ],
+          "chunk_id": 3627,
+          "document_id": 13,
+          "similarity_score": 0.6936522722244263
+        },
+        {
+          "rank": 5,
+          "filename": "07_violation_donnees_RGPD_EDPB.pdf",
+          "pages": [
+            26
+          ],
+          "chunk_id": 3529,
+          "document_id": 13,
+          "similarity_score": 0.6918144226074219
+        }
+      ],
+      "model": "llama3.2:3b",
+      "top_k": 5
+    }
+  },
+  "questions_passed": 12,
+  "questions_total": 12,
+  "status": "OK"
+}

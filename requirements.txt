@@ -11,3 +11,5 @@ uvicorn
 streamlit
 requests
 plotly
+httpx
+pydantic
