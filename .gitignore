@@ -4,3 +4,42 @@ __pycache__/
 .vscode/
 src/output/corpus_chunks_embeddings.json
 data/chromadb/
+
+# Environnements et caches locaux
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.pyo
+*.log
+
+# Configuration privee et secrets
+.env
+.env.*
+*key_identity*
+*.pem
+*.key
+secrets/
+credentials*.json
+
+# Donnees locales et export manuel controle
+data/
+private/
+.github-upload/
+
+# Fichiers temporaires et caches supplementaires
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+~$*
+.DS_Store
+Thumbs.db
+.cache/
+.ipynb_checkpoints/
+*.pyd
+*.pfx
+*.p12
+.streamlit/secrets.toml

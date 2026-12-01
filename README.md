@@ -75,16 +75,16 @@ une fois avec :
 python -c "from huggingface_hub import snapshot_download; snapshot_download('sentence-transformers/all-MiniLM-L6-v2', allow_patterns=['onnx/model.onnx', 'onnx/model.onnx_data', 'config.json', 'tokenizer.json', 'tokenizer_config.json', 'special_tokens_map.json', 'vocab.txt', 'added_tokens.json'])"
 ```
 
-Les embeddings du corpus sont déjà calculés dans
-`src/output/corpus_chunks_embeddings.json`. La recherche vectorise uniquement
-les questions ; elle ne recalcule pas les embeddings du corpus.
+Les embeddings sont générés localement dans
+`src/output/corpus_chunks_embeddings.json` (fichier ignoré par Git). Après cette
+préparation, la recherche vectorise uniquement les questions.
 
 ## Base vectorielle
 
 ChromaDB local persistant : `data/chromadb/`.
 Collection : **rgpd_corpus**, distance cosinus, **6071 chunks**.
-Le JSON des embeddings et la base sont ignorés par Git : une nouvelle
-installation doit disposer de copies préparées de ces fichiers.
+Le JSON des embeddings et la base sont ignorés par Git. Une nouvelle
+installation les reconstruit avec les commandes de préparation ci-dessous.
 
 ## RAG
 
@@ -128,15 +128,33 @@ analytique ; le chat reste accessible.
 Windows PowerShell, depuis la racine du projet :
 
 ```powershell
-cd C:\Users\hatim\OneDrive\Desktop\WebCognitive
+git clone https://github.com/Nachithatim/Webcognitive-Nachit-Hatim.git
+cd Webcognitive-Nachit-Hatim
 python -m venv .venv
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
-L'environnement validé utilise Python 3.10. Conserver le corpus, les JSON
-préparés et la base ChromaDB avant de lancer les services.
+L'environnement validé utilise Python 3.10. Les dépendances ne sont pas figées ;
+les autres versions n'ont pas été validées.
+
+## Préparation sur une nouvelle machine
+
+Après le téléchargement du modèle ONNX décrit dans la section Embeddings,
+exécuter depuis la racine, dans l'environnement activé :
+
+```powershell
+python -m src.main
+python -m src.vectorization.build_embeddings
+python -c "from pathlib import Path; from src.vectorstore.vector_store import index_chunks; r = index_chunks(Path('src/output/corpus_chunks_embeddings.json')); print(r); raise SystemExit(1 if r['errors'] else 0)"
+python -m src.analytics.corpus_analysis
+```
+
+Cette préparation reconstruit les textes nettoyés, les embeddings, la base
+ChromaDB et les statistiques à partir du corpus inclus. Elle peut prendre
+plusieurs minutes sur CPU. Les embeddings et la base restent locaux.
+Ne continuer que si la génération et l'indexation ne signalent aucune erreur.
 
 ## Ollama
 
